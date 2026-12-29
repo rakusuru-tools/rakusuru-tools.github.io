@@ -187,31 +187,89 @@ sup{font-size:14px;line-height:0}
 .shots img,.pimg img{max-width:100%;height:auto}
 .shots figcaption{font-size:14px;margin-top:4px}
 .pimg{margin:12px 0;text-align:center;max-width:260px}
-</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://rakusuru-tools.github.io/"}, {"@type": "ListItem", "position": 2, "name": "寒さ対策", "item": "https://rakusuru-tools.github.io/c/samusa/"}, {"@type": "ListItem", "position": 3, "name": "6畳の賃貸にも置ける、電気暖炉（暖炉型ヒーター）3つ", "item": "https://rakusuru-tools.github.io/rooms/fireplace-heater-room/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "6畳の賃貸にも置ける、電気暖炉（暖炉型ヒーター）3つ", "description": "火は使わず、電気で炎のゆらめきを見せる暖炉型のファンヒーターです。炎だけをつけることも、温風を出すこともできます。幅約35cmの小さなものから、薪のはぜる音が出る大きめのものまで、商品ページの情報で比べました。", "image": ["https://rakusuru-tools.github.io/rooms/fireplace-heater-room/hero.jpg"], "datePublished": "2026-12-14", "dateModified": "2026-12-14", "author": {"@type": "Organization", "name": "ラクする道具箱", "url": "https://rakusuru-tools.github.io/"}, "publisher": {"@type": "Organization", "name": "ラクする道具箱", "url": "https://rakusuru-tools.github.io/"}, "mainEntityOfPage": "https://rakusuru-tools.github.io/rooms/fireplace-heater-room/", "inLanguage": "ja"}</script></head>
-<body><header class="site-h"><div class="wrap"><a class="logo" href="/">ラクする道具箱</a><nav class="gnav"><a href="/guide/">選び方</a><a href="/tools/denki/">電気代計算</a><a href="/#themes">テーマ</a></nav></div></header><main class="wrap">
+
+/* 2026-12-28 置けるか・2つを並べる・下の店ボタン・絵つきの一覧 */
+[hidden]{display:none!important}
+.fin{display:flex;gap:12px;max-width:480px}
+.fin label,.catl{flex:1;font-weight:700;color:var(--g900)}
+.fin label span{display:flex;align-items:center;gap:4px;font-weight:400}
+.fin input,.catl select,.duo-s select{width:100%;min-width:0;min-height:48px;font:inherit;color:var(--g900);padding:8px;border:1px solid var(--g600);border-radius:var(--r);background:#fff}
+.catl{display:block;max-width:480px;margin-top:12px}
+.fitstart{max-width:480px}
+.fitstart .btn{width:100%;margin-top:16px;font-family:inherit;font-size:16px;cursor:pointer}
+.fits{display:grid;gap:0 24px}
+.fitc{display:flex;gap:16px;padding:16px 0;border-top:1px solid var(--g200)}
+.fitc .dim{flex:0 0 112px;width:112px;height:112px}
+.fitc .ft{flex:1;min-width:0}
+.fitc .ft b{display:block;line-height:1.5}
+.fitc .ft b a{display:inline-block;padding:4px 0}
+.dm{display:block;font-size:14px;color:var(--g700)}
+.dim{display:block;background:#fff;border:1px solid var(--g200)}
+.dim .grid{fill:none;stroke:var(--g200);stroke-width:1;vector-effect:non-scaling-stroke}
+.dim .body{fill:var(--key);fill-opacity:.18;stroke:var(--key);stroke-width:2;vector-effect:non-scaling-stroke}
+.dim .space{fill:none;stroke:var(--g900);stroke-width:2;stroke-dasharray:5 4;vector-effect:non-scaling-stroke}
+.res{margin:4px 0;font-weight:700;color:var(--g900)}
+.res:empty{display:none}
+.res.ok::before,.res.tight::before{content:"○ ";color:#197a4b}
+.res.ng::before{content:"× ";color:#ce0000}
+.duo-s{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.duo-h{font-size:14px;font-weight:700;color:var(--g700);margin-top:16px;padding-top:12px;border-top:1px solid var(--g200)}
+.duo-r{display:grid;grid-template-columns:1fr 1fr;gap:12px;color:var(--g900)}
+.duo .fn{margin-top:16px}
+.duo .shop a{flex:1}
+.list.pic a{justify-content:flex-start}
+.list.pic a>span{flex:1;min-width:0}
+.list.pic .dim{flex:0 0 72px;width:72px;height:72px}
+.rooms{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:8px}
+.rc{flex:0 0 min(200px,58%);scroll-snap-align:start;font-weight:700;line-height:1.5}
+.rc img{width:100%;margin-bottom:8px}
+.rooms.wrapg{display:grid;grid-template-columns:repeat(2,1fr);overflow:visible}
+@media(max-width:767px){
+  .site-h .wrap{gap:4px}.gnav{gap:12px}.gnav a{font-size:14px}
+  .stick{padding:0;overflow:hidden}
+  .stick a{flex:1;display:flex;align-items:center;justify-content:center;min-height:48px;color:#fff;text-decoration:none}
+  .stick a:visited{color:#fff}
+  .stick.shopbar{background:#fff;border:1px solid var(--g600);gap:8px;padding:6px 6px 6px 12px}
+  .stick.shopbar span{flex:1.2;min-width:0;font-size:14px;line-height:1.3;color:var(--g900)}
+  .stick.shopbar a{background:var(--key);border-radius:var(--r);min-height:44px}
+}
+@media(min-width:768px){
+  .fits{grid-template-columns:repeat(3,1fr)}
+  .fitc{flex-direction:column}
+  .fitc .dim{flex-basis:160px;width:160px;height:160px}
+  .rooms.wrapg{grid-template-columns:repeat(3,1fr)}
+}
+.fin label span{white-space:nowrap}.fin input{flex:1}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.hero h1 br{display:none}
+@media(max-width:767px){.hero{padding-top:16px}.themes{gap:12px}.card{padding:8px 8px 12px;gap:4px}}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://rakusuru-tools.github.io/"}, {"@type": "ListItem", "position": 2, "name": "寒さ対策", "item": "https://rakusuru-tools.github.io/c/samusa/"}, {"@type": "ListItem", "position": 3, "name": "6畳の賃貸にも置ける、電気暖炉（暖炉型ヒーター）3つ", "item": "https://rakusuru-tools.github.io/rooms/fireplace-heater-room/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "6畳の賃貸にも置ける、電気暖炉（暖炉型ヒーター）3つ", "description": "火は使わず、電気で炎のゆらめきを見せる暖炉型のファンヒーターです。炎だけをつけることも、温風を出すこともできます。幅約35cmの小さなものから、薪のはぜる音が出る大きめのものまで、商品ページの情報で比べました。", "image": ["https://rakusuru-tools.github.io/rooms/fireplace-heater-room/hero.jpg"], "datePublished": "2026-12-14", "dateModified": "2026-12-14", "author": {"@type": "Organization", "name": "ラクする道具箱", "url": "https://rakusuru-tools.github.io/"}, "publisher": {"@type": "Organization", "name": "ラクする道具箱", "url": "https://rakusuru-tools.github.io/"}, "mainEntityOfPage": "https://rakusuru-tools.github.io/rooms/fireplace-heater-room/", "inLanguage": "ja"}</script><script src="/site.js" defer></script></head>
+<body><header class="site-h"><div class="wrap"><a class="logo" href="/">ラクする道具箱</a><nav class="gnav"><a href="/guide/">選び方</a><a href="/tools/okeru/">置けるか</a><a href="/tools/denki/">電気代</a></nav></div></header><main class="wrap">
 <nav class="crumb" aria-label="パンくず"><a href="/">ホーム</a> ＞ <a href="/c/samusa/">寒さ対策</a> ＞ 6畳の賃貸にも置ける、電気暖炉（暖炉型ヒーター）3つ</nav>
 <p class="pr"><b>広告</b>このページには広告（PR）を含みます。Amazonのアソシエイトとして、ラクする道具箱は適格販売により収入を得ています。</p>
 <div class="room-head"><div><h1>6畳の賃貸にも置ける、電気暖炉（暖炉型ヒーター）3つ</h1>
 <p class="lead">火は使わず、電気で炎のゆらめきを見せる暖炉型のファンヒーターです。炎だけをつけることも、温風を出すこともできます。幅約35cmの小さなものから、薪のはぜる音が出る大きめのものまで、商品ページの情報で比べました。写真と動画は雰囲気のイメージで、形や炎の見え方は商品と異なります。どれも暖房器具なので、布団・カーテン・ラグから離して置き、温風は寝る前に切ってください。真冬の部屋全体を1台で暖めるより、エアコンなどと一緒に使うつもりで選ぶのが無難です。</p></div>
 <figure><img src="hero.jpg" alt="6畳の賃貸にも置ける、電気暖炉（暖炉型ヒーター）3つのイメージ" width="1000" height="1333"><figcaption>※画像はAI生成イメージで、写っている物は実際の商品ではありません。</figcaption></figure></div>
-<div class="narrow"><h2>この部屋の道具</h2>
-<div class="item"><div class="use">まず試したい</div><h3>Sea the Stars 暖炉型ファンヒーター（ブラック）</h3>
-<div class="btns"><a class="btn" href="https://www.amazon.co.jp/dp/B07HGV5ZSW?tag=rakusurudougu-site-22" rel="sponsored noopener" target="_blank">Amazonで商品ページを見る</a></div>
-<div class="two"><div class="nofit"><h4>買う前に確認すること</h4><ul><li>脚はネジで自分で取り付ける</li><li>購入者の感想では、運転音が気になるという声もある。静かな部屋で使うなら確認を</li></ul></div><div class="fit"><h4>こんな人に</h4><ul><li>暖炉の雰囲気を小さく試したい</li><li>3つの中で価格を抑えたい</li></ul></div></div>
+<div class="narrow"><div id="choose" class="choose"><div class="t">この部屋の道具（押すと説明へ）</div><a href="#p1"><span>まず試したい</span><b>Sea the Stars 暖炉型ファンヒーター ›</b></a><a href="#p2"><span>炎の見た目で選ぶ</span><b>Dimplex Microstove MCS12J ›</b></a><a href="#p3"><span>音まで楽しむ</span><b>Dimplex Jazz III ›</b></a></div>
+<h2>道具の説明</h2>
+<div class="item" id="p1" data-short="まず試したい"><div class="use">まず試したい</div><h3>Sea the Stars 暖炉型ファンヒーター（ブラック）</h3>
+<div class="btns"><a class="btn" id="itm-p1-az" href="https://www.amazon.co.jp/dp/B07HGV5ZSW?tag=rakusurudougu-site-22" rel="sponsored noopener" target="_blank">Amazonで商品ページを見る</a></div>
+<div class="two"><div class="nofit"><h4>買う前に確認すること</h4><ul><li>脚はネジで自分で取り付ける</li><li>温風はファンで出す。静かな部屋で使うなら、運転音の記載を商品ページで確認</li></ul></div><div class="fit"><h4>こんな人に</h4><ul><li>暖炉の雰囲気を小さく試したい</li><li>倒れたときに自動で切れる機能がほしい</li></ul></div></div>
 <h4>商品ページで確かめたこと <span class="fn">（2026-12-14）</span></h4><ul><li>約 幅36.5×奥行23.5×高さ42cm、約4.3kg</li><li>温風は弱600W・強1200Wの2段階。炎だけの使用もできる</li><li>倒れたときに自動で電源が切れる機能つき。メーカー保証1年</li></ul>
-<p class="fn">価格・在庫・サイズの最新の情報は、商品ページでご確認ください。</p></div><div class="item"><div class="use">炎の見た目で選ぶ</div><h3>Dimplex Microstove MCS12J</h3>
-<div class="btns"><a class="btn" href="https://www.amazon.co.jp/dp/B07487VRXB?tag=rakusurudougu-site-22" rel="sponsored noopener" target="_blank">Amazonで商品ページを見る</a></div>
+<p class="fn">価格・在庫・サイズの最新の情報は、商品ページでご確認ください。</p></div><div class="item" id="p2" data-short="炎の見た目で選ぶ"><div class="use">炎の見た目で選ぶ</div><h3>Dimplex Microstove MCS12J</h3>
+<div class="btns"><a class="btn" id="itm-p2-az" href="https://www.amazon.co.jp/dp/B07487VRXB?tag=rakusurudougu-site-22" rel="sponsored noopener" target="_blank">Amazonで商品ページを見る</a></div>
 <div class="two"><div class="nofit"><h4>買う前に確認すること</h4><ul><li>適応畳数は3〜8畳（商品ページの表記）。木造とコンクリートで目安が変わる</li><li>商品ページの仕様表には別の機種の数字も混ざっている。大きさは説明文の数字で確かめる</li></ul></div><div class="fit"><h4>こんな人に</h4><ul><li>温風を出さず、炎だけを眺める夜が多そう</li><li>棚や家具の間など、置く場所が狭い</li></ul></div></div>
 <h4>商品ページで確かめたこと <span class="fn">（2026-12-14）</span></h4><ul><li>幅35×奥行22×高さ42.2cm、6.2kg</li><li>炎だけなら消費電力は7W。温風は最大1200W</li><li>光の反射と屈折で炎のゆらめきを見せる「オプティフレーム」</li></ul>
-<p class="fn">価格・在庫・サイズの最新の情報は、商品ページでご確認ください。</p></div><div class="item"><div class="use">音まで楽しむ</div><h3>Dimplex Jazz III（JAZ3・12J）</h3>
-<div class="btns"><a class="btn" href="https://www.amazon.co.jp/dp/B0DG5152YW?tag=rakusurudougu-site-22" rel="sponsored noopener" target="_blank">Amazonで商品ページを見る</a></div>
-<div class="two"><div class="nofit"><h4>買う前に確認すること</h4><ul><li>17kgあるので、置く場所を先に決めておく</li><li>3つの中で一番大きく、価格も高い</li></ul></div><div class="fit"><h4>こんな人に</h4><ul><li>部屋の主役になる大きさがほしい</li><li>離れた所からリモコンで操作したい</li></ul></div></div>
+<p class="fn">価格・在庫・サイズの最新の情報は、商品ページでご確認ください。</p></div><div class="item" id="p3" data-short="音まで楽しむ"><div class="use">音まで楽しむ</div><h3>Dimplex Jazz III（JAZ3・12J）</h3>
+<div class="btns"><a class="btn" id="itm-p3-az" href="https://www.amazon.co.jp/dp/B0DG5152YW?tag=rakusurudougu-site-22" rel="sponsored noopener" target="_blank">Amazonで商品ページを見る</a></div>
+<div class="two"><div class="nofit"><h4>買う前に確認すること</h4><ul><li>17kgあるので、置く場所を先に決めておく</li><li>3つの中で一番大きい（幅51×奥行34×高さ60cm）</li></ul></div><div class="fit"><h4>こんな人に</h4><ul><li>部屋の主役になる大きさがほしい</li><li>離れた所からリモコンで操作したい</li></ul></div></div>
 <h4>商品ページで確かめたこと <span class="fn">（2026-12-14）</span></h4><ul><li>幅51×奥行34×高さ60cm、17kg</li><li>薪のはぜる音が出る。リモコンつき</li><li>炎だけなら10W、温風は最大1200W</li></ul>
 <p class="fn">価格・在庫・サイズの最新の情報は、商品ページでご確認ください。</p></div>
-
+<h2 id="fit">置けるか確かめる</h2><form class="fitbox" data-mode="place"><p>置きたい場所の寸法を入れると、置けるかどうかと、すき間が分かります。</p><div class="fin"><label>幅<span><input name="w" type="number" inputmode="decimal" min="0" max="1000" step="0.1">cm</span></label><label>奥行<span><input name="d" type="number" inputmode="decimal" min="0" max="1000" step="0.1">cm</span></label><label>高さ<span><input name="h" type="number" inputmode="decimal" min="0" max="1000" step="0.1">cm</span></label></div><p class="fn">図は上から見た大きさで、縮尺はそろえています。1マス＝10cm、点線＝入れた寸法。数字は送信しません。</p><div class="fits"><div class="fitc" data-w="36.5" data-d="23.5" data-h="42" data-cat=""><svg class="dim" data-s="58.65" viewBox="-29.325 -29.325 58.65 58.65" role="img" aria-label="まず試したいを上から見た大きさ。幅36.5×奥行23.5×高さ42cm"><defs><pattern id="grfit1" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" class="grid"/></pattern></defs><rect x="-500" y="-500" width="1000" height="1000" fill="url(#grfit1)"/><rect class="body" x="-18.25" y="-11.75" width="36.5" height="23.5"/><rect class="space" style="display:none"/></svg><div class="ft"><b><a href="#p1">まず試したい</a></b><span class="dm">幅36.5×奥行23.5×高さ42cm</span><p class="res" aria-live="polite"></p><div class="shop"><a id="fit-p1-az" href="https://www.amazon.co.jp/dp/B07HGV5ZSW?tag=rakusurudougu-site-22" rel="sponsored noopener" target="_blank">Amazon</a> </div></div></div><div class="fitc" data-w="35" data-d="22" data-h="42.2" data-cat=""><svg class="dim" data-s="58.65" viewBox="-29.325 -29.325 58.65 58.65" role="img" aria-label="炎の見た目で選ぶを上から見た大きさ。幅35×奥行22×高さ42.2cm"><defs><pattern id="grfit2" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" class="grid"/></pattern></defs><rect x="-500" y="-500" width="1000" height="1000" fill="url(#grfit2)"/><rect class="body" x="-17.5" y="-11" width="35" height="22"/><rect class="space" style="display:none"/></svg><div class="ft"><b><a href="#p2">炎の見た目で選ぶ</a></b><span class="dm">幅35×奥行22×高さ42.2cm</span><p class="res" aria-live="polite"></p><div class="shop"><a id="fit-p2-az" href="https://www.amazon.co.jp/dp/B07487VRXB?tag=rakusurudougu-site-22" rel="sponsored noopener" target="_blank">Amazon</a> </div></div></div><div class="fitc" data-w="51" data-d="34" data-h="60" data-cat=""><svg class="dim" data-s="58.65" viewBox="-29.325 -29.325 58.65 58.65" role="img" aria-label="音まで楽しむを上から見た大きさ。幅51×奥行34×高さ60cm"><defs><pattern id="grfit3" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" class="grid"/></pattern></defs><rect x="-500" y="-500" width="1000" height="1000" fill="url(#grfit3)"/><rect class="body" x="-25.5" y="-17" width="51" height="34"/><rect class="space" style="display:none"/></svg><div class="ft"><b><a href="#p3">音まで楽しむ</a></b><span class="dm">幅51×奥行34×高さ60cm</span><p class="res" aria-live="polite"></p><div class="shop"><a id="fit-p3-az" href="https://www.amazon.co.jp/dp/B0DG5152YW?tag=rakusurudougu-site-22" rel="sponsored noopener" target="_blank">Amazon</a> </div></div></div></div><p class="fn">判定は本体の寸法だけです。ふたの開け閉め、放熱、燃える物から離す距離は含みません。</p></form>
+<h2>くわしく比べる</h2><ul class="list pic"><li><a href="/guide/electric-anka-types/"><svg class="dim" viewBox="-17.825 -17.825 35.65 35.65" aria-hidden="true"><rect class="body o" x="-13" y="-15.5" width="26" height="31"/><rect class="body o" x="-11.5" y="-11" width="23" height="22"/><rect class="body o" x="-8" y="-11.5" width="16" height="23"/></svg><span><span class="h">電気あんかの選び方｜平形・山形・ソフトの違いを山善の公式情報で比べた</span><span class="s">電気あんかは形で使い方が変わります。山善の平形・山形・ソフトの3型番を、公式ページに載っている寸法・消費電力・温度の段階・注意書きで比べ、向く人と買う前の確認点をまとめました。</span></span></a></li><li><a href="/guide/electric-blanket-size/"><svg class="dim" viewBox="-108.1 -108.1 216.2 216.2" aria-hidden="true"><rect class="body o" x="-68.5" y="-94" width="137" height="188"/><rect class="body o" x="-65" y="-94" width="130" height="188"/><rect class="body o" x="-42.5" y="-80" width="85" height="160"/></svg><span><span class="h">電気毛布のサイズの選び方｜敷き・掛け敷きの寸法をメーカー公式情報で比べた</span><span class="s">電気毛布は「敷き専用」と「掛け敷き両用」で寸法が違います。山善とパナソニックの公式情報で、寸法・洗い方・温度の違い、向く人、買う前に確認することを比べました。</span></span></a></li><li><a href="/guide/hot-carpet-size/"><svg class="dim" viewBox="-101.2 -101.2 202.4 202.4" aria-hidden="true"><rect class="body o" x="-88" y="-88" width="176" height="176"/><rect class="body o" x="-88" y="-88" width="176" height="176"/><rect class="body o" x="-42.5" y="-85" width="85" height="170"/></svg><span><span class="h">ホットカーペットのサイズの選び方｜1畳と2畳、カバーが付くかを公式情報で比べた</span><span class="s">ホットカーペットは、同じ「1畳」「2畳」でも寸法を確かめて選びます。山善の1畳・2畳と、パナソニックの2畳ヒーター本体を、公式の寸法・消費電力・タイマーで比べました。</span></span></a></li></ul>
 <h2>あわせて読みたい</h2>
 <div class="related"><a href="/rooms/genkan-narrow-rental/">賃貸の狭い玄関に足す3点：靴の置き場・傘の定位置・足元の灯り</a><a href="/rooms/entrance-mat-gray/">雨と雪の日の玄関に、薄いマットを1枚</a><a href="/rooms/storage-basket-natural/">出しっぱなしの小物は、棚のかごにまとめる</a></div>
 <h2>ほかの部屋のアイデア</h2>
-<p><a href="https://jp.pinterest.com/rakusuru_dougubako/一人暮らし-インテリア-ワンルーム/">Pinterestのボード「一人暮らし インテリア ワンルーム」</a>／<a href="/">トップへ</a></p></div>
-</main><footer><div class="wrap"><b>ラクする道具箱</b><br>Amazonのアソシエイトとして、ラクする道具箱は適格販売により収入を得ています。紹介リンクには広告（PR）を含みます。<div class="fl"><a href="/">トップ</a><a href="/guide/">選び方ガイド</a><a href="/tools/denki/">電気代計算</a><a href="/#themes">テーマ</a></div><p>記事の作り方：メーカー公式ページなどで確かめた仕様を、同じ基準で並べています。価格・星の数・順位は書きません。</p></div></footer>
+<p><a href="https://jp.pinterest.com/rakusuru_dougubako/一人暮らし-インテリア-ワンルーム/">Pinterestのボード「一人暮らし インテリア ワンルーム」</a>／<a href="/">トップへ</a></p></div><div class="stick"><a href="#choose">この部屋の道具を見る</a></div>
+</main><footer><div class="wrap"><b>ラクする道具箱</b><br>Amazonのアソシエイトとして、ラクする道具箱は適格販売により収入を得ています。紹介リンクには広告（PR）を含みます。<div class="fl"><a href="/">トップ</a><a href="/guide/">選び方ガイド</a><a href="/tools/okeru/">置けるか調べる</a><a href="/tools/denki/">電気代計算</a><a href="/#themes">テーマ</a><a href="/about/">このサイトについて</a></div><p>記事の作り方：メーカー公式ページなどで確かめた仕様を、同じ基準で並べています。価格・星の数・順位は書きません。</p></div></footer>
 </body></html>

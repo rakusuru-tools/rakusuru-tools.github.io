@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>置けるか調べる（置き場所の寸法から道具を探す）｜ラクする道具箱</title>
+<meta name="description" content="置き場所の幅と奥行を入れると、置ける道具とすき間が図で分かるツールです。家電・暖房・収納を、公式などで確かめた寸法で調べます。">
+<meta property="og:type" content="article"><meta property="og:site_name" content="ラクする道具箱">
+<meta property="og:title" content="置けるか調べる（置き場所の寸法から道具を探す）"><meta property="og:description" content="置き場所の幅と奥行を入れると、置ける道具とすき間が図で分かるツールです。家電・暖房・収納を、公式などで確かめた寸法で調べます。">
+<meta property="og:url" content="https://rakusuru-tools.github.io/tools/okeru/"><meta property="og:image" content="https://rakusuru-tools.github.io/og-default.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://rakusuru-tools.github.io/tools/okeru/"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap"><style>/* 2026-12-25 デジタル庁デザインシステム（https://design.digital.go.jp/dads/）の考え方を参考に、当サイト用に書き直し。
+   青1色・白地・本文16px/1.7・8px刻みの余白・影と色ベタの箱を使わない。 */
+:root{
+  --key:#0017c1;--key-hover:#00118f;--key-50:#e8f1fe;--visited:#5c00a3;
+  --g900:#1a1a1a;--g800:#333;--g700:#4d4d4d;--g600:#666;--g420:#949494;--g200:#ccc;--g100:#e6e6e6;--g50:#f2f2f2;
+  --yellow:#ffd43d;--r:8px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--g800);font-family:"Noto Sans JP",system-ui,-apple-system,"Hiragino Sans","Yu Gothic UI",sans-serif;font-size:16px;line-height:1.7;letter-spacing:.02em;-webkit-text-size-adjust:100%;overflow-wrap:anywhere}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+main.wrap{padding-bottom:64px}
+a{color:var(--key);text-decoration:underline;text-underline-offset:3px}
+a:hover{color:var(--key-hover);text-decoration-thickness:3px}
+p a:visited,li a:visited{color:var(--visited)}
+a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:4px solid #000;outline-offset:2px;box-shadow:0 0 0 2px var(--yellow)}
+h1,h2,h3,h4{color:var(--g900);line-height:1.5;margin:0}
+h1{font-size:28px;margin:16px 0 8px}
+h2{font-size:24px;margin:56px 0 16px}
+h3{font-size:20px;margin:32px 0 8px}
+h4{font-size:16px;margin:24px 0 4px}
+p{margin:8px 0 16px}
+ul,ol{margin:8px 0;padding-left:24px}
+li{margin:4px 0}
+img{display:block;max-width:100%;height:auto;border-radius:var(--r)}
+h2,h3,.item,#choose{scroll-margin-top:80px}
+
+/* ヘッダー・フッター */
+.site-h{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--g200)}
+.site-h .wrap{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:64px}
+.logo{display:flex;align-items:center;min-height:44px;color:var(--g900);font-weight:700;font-size:16px;text-decoration:none;white-space:nowrap}
+.gnav{display:flex;gap:12px}
+.gnav a{display:flex;align-items:center;min-height:44px;color:var(--g800);text-decoration:none;white-space:nowrap}
+.gnav a:hover{text-decoration:underline;color:var(--g900)}
+footer{background:var(--g50);border-top:1px solid var(--g200);padding:32px 0 48px;font-size:14px;color:var(--g700)}
+footer b{font-size:16px;color:var(--g900)}
+footer a{color:var(--g900)}
+footer .fl{display:flex;flex-wrap:wrap;gap:0 24px;margin:8px 0}
+footer .fl a{display:flex;align-items:center;min-height:44px}
+
+/* パンくず・広告表示・補足 */
+.crumb{font-size:14px;color:var(--g700);margin:16px 0 0}
+.pr{font-size:14px;color:var(--g700);margin:8px 0 0}
+.pr b{display:inline-block;border:1px solid var(--g600);border-radius:4px;padding:0 6px;margin-right:8px;color:var(--g900)}
+.meta{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--g700);margin:0 0 16px}
+.tag{font-weight:700;color:var(--g900)}
+.small,.fn,.cap,caption{font-size:14px;color:var(--g700)}
+.fn{font-weight:400}
+.lead{font-size:17px}
+.method{color:var(--g700);margin:24px 0}
+.draftbar{border:2px solid #ec0000;border-radius:var(--r);padding:8px 16px}
+
+/* 先に結論 */
+.answer{border-top:2px solid var(--g900);border-bottom:1px solid var(--g420);padding:16px 0 4px;margin:32px 0 0}
+.answer .t{font-size:20px;font-weight:700;color:var(--g900)}
+
+/* あなたはどれ？ */
+.choose{border:1px solid var(--g420);border-radius:var(--r);margin:24px 0;overflow:hidden}
+.choose .t{font-size:18px;font-weight:700;color:var(--g900);padding:12px 16px;background:var(--key-50)}
+.choose a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;padding:12px 16px;border-top:1px solid var(--g200);color:var(--g900);text-decoration:none}
+.choose a:hover{background:var(--g50)}
+.choose a span{flex:1}
+.choose a b{color:var(--key);text-decoration:underline;text-underline-offset:3px;text-align:right;max-width:40%}
+
+/* 目次 */
+.toc{margin:32px 0}
+.toc b{display:block;color:var(--g900)}
+.toc ol{list-style:none;padding:0;border-left:2px solid var(--g200)}
+.toc li{margin:0}
+.toc a{display:flex;align-items:center;min-height:44px;padding:4px 16px}
+.toc.side{display:none}
+
+/* 表：スマホは1商品ずつ縦に、パソコンは表 */
+.tw table{width:100%;border-collapse:collapse;line-height:1.6}
+caption{text-align:left;padding:0 0 8px}
+th,td{text-align:left;vertical-align:top;padding:16px 12px;border-bottom:1px solid var(--g420)}
+thead th{background:var(--g100);color:var(--g900);border-bottom-color:var(--g600)}
+tbody th{color:var(--g900)}
+tbody th>a{display:inline-block;padding:4px 0}
+.shop{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.shop a{display:flex;align-items:center;justify-content:center;min-height:44px;min-width:104px;padding:4px 16px;border:1px solid var(--key);border-radius:var(--r);color:var(--key);font-weight:700;text-decoration:none}
+.shop a:hover{background:var(--key-50);text-decoration:underline}
+
+/* 商品 */
+.item{border-top:1px solid var(--g420);padding:32px 0 16px}
+.item h3{margin:0 0 8px}
+.item .num,.item .use{font-size:16px;font-weight:700;color:var(--key)}
+.verdict{font-size:18px;font-weight:700;color:var(--g900);margin:8px 0 16px}
+.btns{display:flex;flex-direction:column;gap:12px;margin:16px 0}
+.btn{display:flex;align-items:center;justify-content:center;min-height:56px;padding:12px 24px;background:var(--key);border:4px double transparent;border-radius:var(--r);color:#fff;font-weight:700;line-height:1.4;text-align:center;text-decoration:none}
+.btn:visited{color:#fff}
+.btn:hover{background:var(--key-hover);color:#fff;text-decoration:underline;text-decoration-thickness:1px}
+.btn.ph{background:#fff;color:var(--g600);border:1px dashed var(--g420)}
+.two{display:grid;gap:0 32px}
+.fit h4,.nofit h4{margin-top:16px}
+details{margin:16px 0 0}
+summary{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;color:var(--key);text-decoration:underline;text-underline-offset:3px}
+summary::before{content:"＋";text-decoration:none}
+details[open] summary::before{content:"−"}
+dt{font-weight:700;color:var(--g900);border-top:1px solid var(--g200);padding-top:16px;margin-top:16px}
+dd{margin:8px 0 0}
+
+/* 一覧（行で並べる） */
+.list{list-style:none;padding:0;margin:0;border-top:1px solid var(--g420)}
+.list li{margin:0;border-bottom:1px solid var(--g420)}
+.list a,.related a{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:16px 4px;text-decoration:none;color:var(--key)}
+.list a:visited{color:var(--key)}
+.list a:hover,.related a:hover{background:var(--g50)}
+.list .h{display:block;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.list .s{display:block;color:var(--g700);margin-top:4px}
+.list a::after,.related a::after{content:"›";font-size:24px;line-height:1;color:var(--key);flex:none}
+.related{border-top:1px solid var(--g420)}
+.related a{border-bottom:1px solid var(--g420);text-decoration:underline}
+
+/* 入口カード */
+.hero{padding:32px 0 0}
+.hero h1{font-size:28px;margin:0 0 16px}
+.hero p{max-width:40em}
+.themes{display:grid;gap:16px;grid-template-columns:repeat(2,1fr)}
+.card{display:flex;flex-direction:column;gap:8px;border:1px solid var(--g420);border-radius:12px;padding:16px;color:var(--g800);text-decoration:none}
+.card:hover{background:var(--key-50);border-color:var(--key);color:var(--g800)}
+.card svg{width:32px;height:32px;fill:var(--key)}
+.card .h{font-weight:700;font-size:17px;color:var(--key);text-decoration:underline;text-underline-offset:3px}
+.card .s{line-height:1.6}
+
+/* 部屋のページ */
+.room-head figure{margin:16px 0;max-width:320px}
+.room-head figcaption{font-size:14px;color:var(--g700);margin-top:4px}
+
+/* 電気代計算 */
+.tool{max-width:720px}
+.tool label{display:block;font-weight:700;color:var(--g900);margin:24px 0 8px}
+.tool select,.tool input[type=number]{width:100%;min-height:48px;font:inherit;color:var(--g900);padding:8px 12px;border:1px solid var(--g600);border-radius:var(--r);background:#fff}
+.tool input[type=range]{width:100%;min-height:44px;accent-color:var(--key)}
+.out{display:grid;gap:0 24px;margin-top:32px;border-top:2px solid var(--g900)}
+.out div{padding:12px 0;border-bottom:1px solid var(--g420)}
+.out span{display:block;color:var(--g700)}
+.out b{font-size:32px;color:var(--g900);font-variant-numeric:tabular-nums}
+
+/* スマホ下の固定ボタン */
+.stick{display:none}
+
+@media(max-width:767px){
+  .stick{display:flex;align-items:center;justify-content:center;position:fixed;left:16px;right:16px;bottom:16px;z-index:30;min-height:48px;background:var(--key);border:2px solid #fff;border-radius:var(--r);color:#fff;font-weight:700;text-decoration:none}
+  .stick:visited{color:#fff}
+  footer{padding-bottom:96px}
+  .tw table,.tw tbody,.tw tr,.tw th,.tw td,.tw caption{display:block;width:100%}
+  .tw thead{display:none}
+  .tw tr{border-top:2px solid var(--g900);padding:12px 0 8px;margin-bottom:16px}
+  .tw th,.tw td{border:0;padding:4px 0}
+  .tw td::before{content:attr(data-label);display:block;font-weight:700;color:var(--g700)}
+  .tw td{border-top:1px solid var(--g200);padding:8px 0}
+}
+@media(min-width:768px){
+  .wrap{padding:0 32px}
+  h1{font-size:32px}
+  .hero{padding-top:56px}
+  .hero h1{font-size:45px;line-height:1.4}
+  .themes{grid-template-columns:repeat(4,1fr)}
+  .two{grid-template-columns:1fr 1fr}
+  .btns{flex-direction:row}
+  .btn{min-width:280px}
+  .narrow{max-width:768px}
+  .room-head{display:grid;grid-template-columns:1fr 320px;gap:48px;align-items:start}
+  .out{grid-template-columns:repeat(3,1fr)}
+  .cols{display:grid;grid-template-columns:2fr 1fr;gap:0 48px;align-items:start}
+}
+@media(min-width:1024px){
+  .layout{display:grid;grid-template-columns:minmax(0,768px) 240px;justify-content:space-between;gap:48px}
+  .toc.in{display:none}
+  .toc.side{display:block;position:sticky;top:96px;align-self:start;margin:24px 0}
+}
+
+sup{font-size:14px;line-height:0}
+@media(max-width:767px){.choose a{flex-wrap:wrap;gap:4px 12px}.choose a span{flex:1 0 100%}.choose a b{max-width:100%;margin-left:auto}}
+.shots{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:16px 0 4px}
+.shots figure{flex:0 0 min(240px,68%);margin:0;scroll-snap-align:start;text-align:center}
+.shots img,.pimg img{max-width:100%;height:auto}
+.shots figcaption{font-size:14px;margin-top:4px}
+.pimg{margin:12px 0;text-align:center;max-width:260px}
+
+/* 2026-12-28 置けるか・2つを並べる・下の店ボタン・絵つきの一覧 */
+[hidden]{display:none!important}
+.fin{display:flex;gap:12px;max-width:480px}
+.fin label,.catl{flex:1;font-weight:700;color:var(--g900)}
+.fin label span{display:flex;align-items:center;gap:4px;font-weight:400}
+.fin input,.catl select,.duo-s select{width:100%;min-width:0;min-height:48px;font:inherit;color:var(--g900);padding:8px;border:1px solid var(--g600);border-radius:var(--r);background:#fff}
+.catl{display:block;max-width:480px;margin-top:12px}
+.fitstart{max-width:480px}
+.fitstart .btn{width:100%;margin-top:16px;font-family:inherit;font-size:16px;cursor:pointer}
+.fits{display:grid;gap:0 24px}
+.fitc{display:flex;gap:16px;padding:16px 0;border-top:1px solid var(--g200)}
+.fitc .dim{flex:0 0 112px;width:112px;height:112px}
+.fitc .ft{flex:1;min-width:0}
+.fitc .ft b{display:block;line-height:1.5}
+.fitc .ft b a{display:inline-block;padding:4px 0}
+.dm{display:block;font-size:14px;color:var(--g700)}
+.dim{display:block;background:#fff;border:1px solid var(--g200)}
+.dim .grid{fill:none;stroke:var(--g200);stroke-width:1;vector-effect:non-scaling-stroke}
+.dim .body{fill:var(--key);fill-opacity:.18;stroke:var(--key);stroke-width:2;vector-effect:non-scaling-stroke}
+.dim .space{fill:none;stroke:var(--g900);stroke-width:2;stroke-dasharray:5 4;vector-effect:non-scaling-stroke}
+.res{margin:4px 0;font-weight:700;color:var(--g900)}
+.res:empty{display:none}
+.res.ok::before,.res.tight::before{content:"○ ";color:#197a4b}
+.res.ng::before{content:"× ";color:#ce0000}
+.duo-s{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.duo-h{font-size:14px;font-weight:700;color:var(--g700);margin-top:16px;padding-top:12px;border-top:1px solid var(--g200)}
+.duo-r{display:grid;grid-template-columns:1fr 1fr;gap:12px;color:var(--g900)}
+.duo .fn{margin-top:16px}
+.duo .shop a{flex:1}
+.list.pic a{justify-content:flex-start}
+.list.pic a>span{flex:1;min-width:0}
+.list.pic .dim{flex:0 0 72px;width:72px;height:72px}
+.rooms{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:8px}
+.rc{flex:0 0 min(200px,58%);scroll-snap-align:start;font-weight:700;line-height:1.5}
+.rc img{width:100%;margin-bottom:8px}
+.rooms.wrapg{display:grid;grid-template-columns:repeat(2,1fr);overflow:visible}
+@media(max-width:767px){
+  .site-h .wrap{gap:4px}.gnav{gap:12px}.gnav a{font-size:14px}
+  .stick{padding:0;overflow:hidden}
+  .stick a{flex:1;display:flex;align-items:center;justify-content:center;min-height:48px;color:#fff;text-decoration:none}
+  .stick a:visited{color:#fff}
+  .stick.shopbar{background:#fff;border:1px solid var(--g600);gap:8px;padding:6px 6px 6px 12px}
+  .stick.shopbar span{flex:1.2;min-width:0;font-size:14px;line-height:1.3;color:var(--g900)}
+  .stick.shopbar a{background:var(--key);border-radius:var(--r);min-height:44px}
+}
+@media(min-width:768px){
+  .fits{grid-template-columns:repeat(3,1fr)}
+  .fitc{flex-direction:column}
+  .fitc .dim{flex-basis:160px;width:160px;height:160px}
+  .rooms.wrapg{grid-template-columns:repeat(3,1fr)}
+}
+.fin label span{white-space:nowrap}.fin input{flex:1}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.hero h1 br{display:none}
+@media(max-width:767px){.hero{padding-top:16px}.themes{gap:12px}.card{padding:8px 8px 12px;gap:4px}}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://rakusuru-tools.github.io/"}, {"@type": "ListItem", "position": 2, "name": "置けるか調べる", "item": "https://rakusuru-tools.github.io/tools/okeru/"}]}</script><script src="/site.js" defer></script></head>
+<body><header class="site-h"><div class="wrap"><a class="logo" href="/">ラクする道具箱</a><nav class="gnav"><a href="/guide/">選び方</a><a href="/tools/okeru/">置けるか</a><a href="/tools/denki/">電気代</a></nav></div></header><main class="wrap">
+<nav class="crumb" aria-label="パンくず"><a href="/">ホーム</a> ＞ 置けるか調べる</nav>
+<p class="pr"><b>広告</b>このページには広告（PR）を含みます。Amazonのアソシエイトとして、ラクする道具箱は適格販売により収入を得ています。</p>
+<h1>置けるか調べる</h1>
+<p class="lead">置きたい場所の幅と奥行を入れてください。向きを変えて置ける物も探します。</p>
+<form class="fitbox" data-mode="place" data-all="1"><div class="fin"><label>幅<span><input name="w" type="number" inputmode="decimal" min="0" max="1000" step="0.1">cm</span></label><label>奥行<span><input name="d" type="number" inputmode="decimal" min="0" max="1000" step="0.1">cm</span></label><label>高さ<span><input name="h" type="number" inputmode="decimal" min="0" max="1000" step="0.1">cm</span></label></div>
+<label class="catl">種類<select name="cat"><option value="">すべて</option><option>電気ケトル</option><option>マット・カーペット</option><option>卓上の焼き器</option><option>収納・棚</option><option>電気暖炉</option></select></label>
+<h2 class="cnt" aria-live="polite">このサイトの道具 16件</h2>
+<p class="fn">判定は本体の寸法だけです。ふたの開け閉め、放熱、燃える物から離す距離は含みません。暖房器具と焼き器は、取扱説明書の距離を必ず守ってください。</p>
+<div class="fits"><div class="fitc" data-w="15.9" data-d="25" data-h="22" data-cat="電気ケトル"><svg class="dim" data-s="75" viewBox="-37.5 -37.5 75 75" role="img" aria-label="タイガー 蒸気レス電気ケトル PCK-A081を上から見た大きさ。幅15.9×奥行25×高さ22cm"><defs><pattern id="grfit1" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" class="grid"/></pattern></defs><rect x="-500" y="-500" width="1000" height="1000" fill="url(#grfit1)"/><rect class="body" x="-7.95" y="-12.5" width="15.9" height="25"/><rect class="space" style="display:none"/></svg><div class="ft"><b><a href="/guide/electric-kettle-hitorigurashi/#p1">タイガー 蒸気レス電気ケトル PCK-A081</a></b><span class="dm">幅15.9×奥行25×高さ22cm</span><p class="res" aria-live="polite"></p><div class="shop"><a class="rk" id="fit-p1-rk" href="https://hb.afl.rakuten.co.jp/ichiba/5b7a613f.8a148ca2.5b7a6140.1fa524fb/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Ftiger-official-store%2Fpck-a081%2F&amp;link_type=hybrid_url&amp;ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJoeWJyaWRfdXJsIiwic2l6ZSI6IjI0MHgyNDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MSwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9" rel="sponsored noopener" target="_blank">楽天</a></div></div></div><div class="fitc" data-w="22.5" data-d="16.5" data-h="24" data-cat="電気ケトル"><svg class="dim" data-s="75" viewBox="-37.5 -37.5 75 75" role="img" aria-label="象印 電気ケトル CK-VB12を上から見た大きさ。幅22.5×奥行16.5×高さ24cm"><defs><pattern id="grfit2" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" class="grid"/></pattern></defs><rect x="-500" y="-500" width="1000" height="1000" fill="url(#grfit2)"/><rect class="body" x="-11.25" y="-8.25" width="22.5" height="16.5"/><rect class="space" style="display:none"/></svg><div class="ft"><b><a href="/guide/electric-kettle-hitorigurashi/#p2">象印 電気ケトル CK-VB12</a></b><span class="dm">幅22.5×奥行16.5×高さ24cm</span><p class="res" aria-live="polite"></p><div class="shop"><a class="rk" id="fit-p2-rk" href="https://hb.afl.rakuten.co.jp/ichiba/5b7a62f4.e253c091.5b7a62f5.b799d2d9/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fzojirushi-direct%2Fckvb12_wa%2F&amp;link_type=hybrid_url&amp;ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJoeWJyaWRfdXJsIiwic2l6ZSI6IjI0MHgyNDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MSwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9" rel="sponsored noopener" target="_blank">楽天</a></div></div></div><div class="fitc" data-w="28.5" data-d="19" data-h="24" data-cat="電気ケトル"><svg class="dim" data-s="75" viewBox="-37.5 -37.5 75 75" role="img" aria-label="山善 温度調節機能付き電気ケトル EKG-C801を上から見た大きさ。幅28.5×奥行19×高さ24cm"><defs><pattern id="grfit3" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" class="grid"/></pattern></defs><rect x="-500" y="-500" width="1000" height="1000" fill="url(#grfit3)"/><rect class="body" x="-14.25" y="-9.5" width="28.5" height="19"/><rect class="space" style="display:none"/></svg><div class="ft"><b><a href="/guide/electric-kettle-hitorigurashi/#p3">山善 温度調節機能付き電気ケトル EKG-C801</a></b><span class="dm">幅28.5×奥行19×高さ24cm</span><p class="res" aria-live="polite"></p><div class="shop"><a class="rk" id="fit-p3-rk" href="https://hb.afl.rakuten.co.jp/ichiba/5b08c435.ca1b3bc6.5b08c436.fa45f7ff/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fe-kurashi%2F39885%2F&amp;link_type=hybrid_url&amp;ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJoeWJyaWRfdXJsIiwic2l6ZSI6IjI0MHgyNDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MSwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9" rel="sponsored noopener" target="_blank">楽天</a></div></div></div><div class="fitc" data-w="85" data-d="170" data-h="0" data-cat="マット・カーペット"><svg class="dim" data-s="215" viewBox="-107.5 -107.5 215 215" role="img" aria-label="山善 ホットカーペット 1畳 EUC-101を上から見た大きさ。幅85×奥行170cm"><defs><pattern id="grfit4" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" class="grid"/></pattern></defs><rect x="-500" y="-500" width="1000" height="1000" fill="url(#grfit4)"/><rect class="body" x="-42.5" y="-85" width="85" height="170"/><rect class="space" style="display:none"/></svg><div class="ft"><b><a href="/guide/hot-carpet-size/#p1">山善 ホットカーペット 1畳 EUC-101</a></b><span class="dm">幅85×奥行170cm</span><p class="res" aria-live="polite"></p><div class="shop"><a class="rk" id="fit-p4-rk" href="https://hb.afl.rakuten.co.jp/ichiba/5b08c435.ca1b3bc6.5b08c436.fa45f7ff/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fe-kurashi%2Fqr841%2F&amp;link_type=hybrid_url&amp;ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJoeWJyaWRfdXJsIiwic2l6ZSI6IjI0MHgyNDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MSwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9" rel="sponsored noopener" target="_blank">楽天</a></div></div></div><div class="fitc" data-w="176" data-d="176" data-h="0" data-cat="マット・カーペット"><svg class="dim" data-s="215" viewBox="-107.5 -107.5 215 215" role="img" aria-label="山善 省エネふわふわホットカーペット 2畳 NUMF-E207を上から見た大きさ。幅176×奥行176cm"><defs><pattern id="grfit5" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" class="grid"/></pattern></defs><rect x="-500" y="-500" width="1000" height="1000" fill="url(#grfit5)"/><rect class="body" x="-88" y="-88" width="176" height="176"/><rect class="space" style="display:none"/></svg><div class="ft"><b><a href="/guide/hot-carpet-size/#p2">山善 省エネふわふわホットカーペット 2畳 NUMF-E207</a></b><span class="dm">幅176×奥行176cm</span><p class="res" aria-live="polite"></p><div class="shop"><a class="rk" id="fit-p5-rk" href="https://hb.afl.rakuten.co.jp/ichiba/5b08c435.ca1b3bc6.5b08c436.fa45f7ff/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fe-kurashi%2Fx2e62%2F&amp;link_type=hybrid_url&amp;ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJoeWJyaWRfdXJsIiwic2l6ZSI6IjI0MHgyNDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MSwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9" rel="sponsored noopener" target="_blank">楽天</a></div></div></div><div class="fitc" data-w="176" data-d="176" data-h="0.6" data-cat="マット・カーペット"><svg class="dim" data-s="215" viewBox="-107.5 -107.5 215 215" role="img" aria-label="パナソニック 着せかえカーペット用ヒーター DC-2NKを上から見た大きさ。幅176×奥行176×高さ0.6cm"><defs><pattern id="grfit6" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" class="grid"/></pattern></defs><rect x="-500" y="-500" width="1000" height="1000" fill="url(#grfit6)"/><rect class="body" x="-88" y="-88" width="176" height="176"/><rect class="space" style="display:none"/></svg><div class="ft"><b><a href="/guide/hot-carpet-size/#p3">パナソニック 着せかえカーペット用ヒーター DC-2NK</a></b><span class="dm">幅176×奥行176×高さ0.6cm</span><p class="res" aria-live="polite"></p><div class="shop"><a class="rk" id="fit-p6-rk" href="https://hb.afl.rakuten.co.jp/ichiba/5b7a7e7b.28ace2c4.5b7a7e7c.f2b1914c/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fgr-online%2Foo374b3a5bd0%2F&amp;link_type=hybrid_url&amp;ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJoeWJyaWRfdXJsIiwic2l6ZSI6IjI0MHgyNDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MSwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9" rel="sponsored noopener" target="_blank">楽天</a></div></div></div><div class="fitc" data-w="40.9" data-d="21.4" data-h="13.4" data-cat="卓上の焼き器"><svg class="dim" data-s="75" viewBox="-37.5 -37.5 75 75" role="img" aria-label="イワタニ 炉ばた焼器 炙りやII（CB-ABR-2）を上から見た大きさ。幅40.9×奥行21.4×高さ13.4cm"><defs><pattern id="grfit7" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" class="grid"/></pattern></defs><rect x="-500" y="-500" width="1000" height="1000" fill="url(#grfit7)"/><rect class="body" x="-20.45" y="-10.7" width="40.9" height="21.4"/><rect class="space" style="display:none"/></svg><div class="ft"><b><a href="/guide/tabletop-grill-mochi/#p1">イワタニ 炉ばた焼器 炙りやII（CB-ABR-2）</a></b><span class="dm">幅40.9×奥行21.4×高さ13.4cm</span><p class="res" aria-live="polite"></p><div class="shop"><a id="fit-p7-az" href="https://www.amazon.co.jp/dp/B099JRRP59?tag=rakusurudougu-site-22" rel="sponsored noopener" target="_blank">Amazon</a> </div></div></div><div class="fitc" data-w="40.9" data-d="22.2" data-h="13.6" data-cat="卓上の焼き器"><svg class="dim" data-s="75" viewBox="-37.5 -37.5 75 75" role="img" aria-label="イワタニ 炉ばた焼器 炙りの匠（CB-ABT-1）を上から見た大きさ。幅40.9×奥行22.2×高さ13.6cm"><defs><pattern id="grfit8" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" class="grid"/></pattern></defs><rect x="-500" y="-500" width="1000" height="1000" fill="url(#grfit8)"/><rect class="body" x="-20.45" y="-11.1" width="40.9" height="22.2"/><rect class="space" style="display:none"/></svg><div class="ft"><b><a href="/guide/tabletop-grill-mochi/#p2">イワタニ 炉ばた焼器 炙りの匠（CB-ABT-1）</a></b><span class="dm">幅40.9×奥行22.2×高さ13.6cm</span><p class="res" aria-live="polite"></p><div class="shop"><a id="fit-p8-az" href="https://www.amazon.co.jp/dp/B0HK31CG85?tag=rakusurudougu-site-22" rel="sponsored noopener" target="_blank">Amazon</a> </div></div></div><div class="fitc" data-w="34.5" data-d="14" data-h="10" data-cat="卓上の焼き器"><svg class="dim" data-s="75" viewBox="-37.5 -37.5 75 75" role="img" aria-label="山善 減煙電気七輪（ESR-Q100）を上から見た大きさ。幅34.5×奥行14×高さ10cm"><defs><pattern id="grfit9" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" class="grid"/></pattern></defs><rect x="-500" y="-500" width="1000" height="1000" fill="url(#grfit9)"/><rect class="body" x="-17.25" y="-7" width="34.5" height="14"/><rect class="space" style="display:none"/></svg><div class="ft"><b><a href="/guide/tabletop-grill-mochi/#p3">山善 減煙電気七輪（ESR-Q100）</a></b><span class="dm">幅34.5×奥行14×高さ10cm</span><p class="res" aria-live="polite"></p><div class="shop"><a id="fit-p9-az" href="https://www.amazon.co.jp/dp/B0B819XVHT?tag=rakusurudougu-site-22" rel="sponsored noopener" target="_blank">Amazon</a> </div></div></div><div class="fitc" data-w="41" data-d="25" data-h="46" data-cat="収納・棚"><svg class="dim" data-s="75" viewBox="-37.5 -37.5 75 75" role="img" aria-label="山崎実業 伸縮シューズラック 3段 フレーム ホワイトを上から見た大きさ。幅41×奥行25×高さ46cm"><defs><pattern id="grfit10" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" class="grid"/></pattern></defs><rect x="-500" y="-500" width="1000" height="1000" fill="url(#grfit10)"/><rect class="body" x="-20.5" y="-12.5" width="41" height="25"/><rect class="space" style="display:none"/></svg><div class="ft"><b><a href="/rooms/genkan-narrow-rental/#p1">山崎実業 伸縮シューズラック 3段 フレーム ホワイト</a></b><span class="dm">幅41×奥行25×高さ46cm</span><p class="res" aria-live="polite"></p><p class="fn">幅は約41〜70cmに変えられます。いちばん短い41cmで判定しています。</p><div class="shop"><a id="fit-p10-az" href="https://www.amazon.co.jp/dp/B00AZFYXQW?tag=rakusurudougu-site-22" rel="sponsored noopener" target="_blank">Amazon</a> </div></div></div><div class="fitc" data-w="65" data-d="23.5" data-h="11" data-cat="収納・棚"><svg class="dim" data-s="75" viewBox="-37.5 -37.5 75 75" role="img" aria-label="amesoba デスクシェルフ MINI（幅65cm、アメリカンウォールナット材）を上から見た大きさ。幅65×奥行23.5×高さ11cm"><defs><pattern id="grfit11" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" class="grid"/></pattern></defs><rect x="-500" y="-500" width="1000" height="1000" fill="url(#grfit11)"/><rect class="body" x="-32.5" y="-11.75" width="65" height="23.5"/><rect class="space" style="display:none"/></svg><div class="ft"><b><a href="/rooms/desk-shelf-walnut/#p1">amesoba デスクシェルフ MINI（幅65cm、アメリカンウォールナット材）</a></b><span class="dm">幅65×奥行23.5×高さ11cm</span><p class="res" aria-live="polite"></p><div class="shop"><a id="fit-p11-az" href="https://www.amazon.co.jp/dp/B0CTZH9RSC?tag=rakusurudougu-site-22" rel="sponsored noopener" target="_blank">Amazon</a> </div></div></div><div class="fitc" data-w="60" data-d="40" data-h="0" data-cat="マット・カーペット"><svg class="dim" data-s="75" viewBox="-37.5 -37.5 75 75" role="img" aria-label="KURASHI 玄関マット グレー 40×60cmを上から見た大きさ。幅60×奥行40cm"><defs><pattern id="grfit12" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" class="grid"/></pattern></defs><rect x="-500" y="-500" width="1000" height="1000" fill="url(#grfit12)"/><rect class="body" x="-30" y="-20" width="60" height="40"/><rect class="space" style="display:none"/></svg><div class="ft"><b><a href="/rooms/entrance-mat-gray/#p1">KURASHI 玄関マット グレー 40×60cm</a></b><span class="dm">幅60×奥行40cm</span><p class="res" aria-live="polite"></p><p class="fn">40×60cmのサイズで判定しています（ほかに4サイズあります）。</p><div class="shop"><a id="fit-p12-az" href="https://www.amazon.co.jp/dp/B07G4F3LPJ?tag=rakusurudougu-site-22" rel="sponsored noopener" target="_blank">Amazon</a> </div></div></div><div class="fitc" data-w="38" data-d="26" data-h="24" data-cat="収納・棚"><svg class="dim" data-s="75" viewBox="-37.5 -37.5 75 75" role="img" aria-label="山善 収納ボックス ナチュラル EPB-1DX(NA)を上から見た大きさ。幅38×奥行26×高さ24cm"><defs><pattern id="grfit13" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" class="grid"/></pattern></defs><rect x="-500" y="-500" width="1000" height="1000" fill="url(#grfit13)"/><rect class="body" x="-19" y="-13" width="38" height="26"/><rect class="space" style="display:none"/></svg><div class="ft"><b><a href="/rooms/storage-basket-natural/#p1">山善 収納ボックス ナチュラル EPB-1DX(NA)</a></b><span class="dm">幅38×奥行26×高さ24cm</span><p class="res" aria-live="polite"></p><div class="shop"><a id="fit-p13-az" href="https://www.amazon.co.jp/dp/B0H93MRRCV?tag=rakusurudougu-site-22" rel="sponsored noopener" target="_blank">Amazon</a> </div></div></div><div class="fitc" data-w="36.5" data-d="23.5" data-h="42" data-cat="電気暖炉"><svg class="dim" data-s="75" viewBox="-37.5 -37.5 75 75" role="img" aria-label="Sea the Stars 暖炉型ファンヒーター（ブラック）を上から見た大きさ。幅36.5×奥行23.5×高さ42cm"><defs><pattern id="grfit14" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" class="grid"/></pattern></defs><rect x="-500" y="-500" width="1000" height="1000" fill="url(#grfit14)"/><rect class="body" x="-18.25" y="-11.75" width="36.5" height="23.5"/><rect class="space" style="display:none"/></svg><div class="ft"><b><a href="/rooms/fireplace-heater-room/#p1">Sea the Stars 暖炉型ファンヒーター（ブラック）</a></b><span class="dm">幅36.5×奥行23.5×高さ42cm</span><p class="res" aria-live="polite"></p><div class="shop"><a id="fit-p14-az" href="https://www.amazon.co.jp/dp/B07HGV5ZSW?tag=rakusurudougu-site-22" rel="sponsored noopener" target="_blank">Amazon</a> </div></div></div><div class="fitc" data-w="35" data-d="22" data-h="42.2" data-cat="電気暖炉"><svg class="dim" data-s="75" viewBox="-37.5 -37.5 75 75" role="img" aria-label="Dimplex Microstove MCS12Jを上から見た大きさ。幅35×奥行22×高さ42.2cm"><defs><pattern id="grfit15" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" class="grid"/></pattern></defs><rect x="-500" y="-500" width="1000" height="1000" fill="url(#grfit15)"/><rect class="body" x="-17.5" y="-11" width="35" height="22"/><rect class="space" style="display:none"/></svg><div class="ft"><b><a href="/rooms/fireplace-heater-room/#p2">Dimplex Microstove MCS12J</a></b><span class="dm">幅35×奥行22×高さ42.2cm</span><p class="res" aria-live="polite"></p><div class="shop"><a id="fit-p15-az" href="https://www.amazon.co.jp/dp/B07487VRXB?tag=rakusurudougu-site-22" rel="sponsored noopener" target="_blank">Amazon</a> </div></div></div><div class="fitc" data-w="51" data-d="34" data-h="60" data-cat="電気暖炉"><svg class="dim" data-s="75" viewBox="-37.5 -37.5 75 75" role="img" aria-label="Dimplex Jazz III（JAZ3・12J）を上から見た大きさ。幅51×奥行34×高さ60cm"><defs><pattern id="grfit16" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" class="grid"/></pattern></defs><rect x="-500" y="-500" width="1000" height="1000" fill="url(#grfit16)"/><rect class="body" x="-25.5" y="-17" width="51" height="34"/><rect class="space" style="display:none"/></svg><div class="ft"><b><a href="/rooms/fireplace-heater-room/#p3">Dimplex Jazz III（JAZ3・12J）</a></b><span class="dm">幅51×奥行34×高さ60cm</span><p class="res" aria-live="polite"></p><div class="shop"><a id="fit-p16-az" href="https://www.amazon.co.jp/dp/B0DG5152YW?tag=rakusurudougu-site-22" rel="sponsored noopener" target="_blank">Amazon</a> </div></div></div></div>
+<details class="no-d" hidden><summary><span class="no-t"></span></summary><div class="fits-no fits"></div></details>
+<p class="fn">図は上から見た大きさです。1マスは10cm（カーペットは50cm）、点線は入れた寸法。入力した数字は送信しません。</p></form>
+</main><footer><div class="wrap"><b>ラクする道具箱</b><br>Amazonのアソシエイトとして、ラクする道具箱は適格販売により収入を得ています。紹介リンクには広告（PR）を含みます。<div class="fl"><a href="/">トップ</a><a href="/guide/">選び方ガイド</a><a href="/tools/okeru/">置けるか調べる</a><a href="/tools/denki/">電気代計算</a><a href="/#themes">テーマ</a><a href="/about/">このサイトについて</a></div><p>記事の作り方：メーカー公式ページなどで確かめた仕様を、同じ基準で並べています。価格・星の数・順位は書きません。</p></div></footer>
+</body></html>

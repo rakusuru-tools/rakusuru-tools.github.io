@@ -187,32 +187,90 @@ sup{font-size:14px;line-height:0}
 .shots img,.pimg img{max-width:100%;height:auto}
 .shots figcaption{font-size:14px;margin-top:4px}
 .pimg{margin:12px 0;text-align:center;max-width:260px}
-</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://rakusuru-tools.github.io/"}, {"@type": "ListItem", "position": 2, "name": "電気代計算", "item": "https://rakusuru-tools.github.io/tools/denki/"}]}</script></head>
-<body><header class="site-h"><div class="wrap"><a class="logo" href="/">ラクする道具箱</a><nav class="gnav"><a href="/guide/">選び方</a><a href="/tools/denki/">電気代計算</a><a href="/#themes">テーマ</a></nav></div></header><main class="wrap">
+
+/* 2026-12-28 置けるか・2つを並べる・下の店ボタン・絵つきの一覧 */
+[hidden]{display:none!important}
+.fin{display:flex;gap:12px;max-width:480px}
+.fin label,.catl{flex:1;font-weight:700;color:var(--g900)}
+.fin label span{display:flex;align-items:center;gap:4px;font-weight:400}
+.fin input,.catl select,.duo-s select{width:100%;min-width:0;min-height:48px;font:inherit;color:var(--g900);padding:8px;border:1px solid var(--g600);border-radius:var(--r);background:#fff}
+.catl{display:block;max-width:480px;margin-top:12px}
+.fitstart{max-width:480px}
+.fitstart .btn{width:100%;margin-top:16px;font-family:inherit;font-size:16px;cursor:pointer}
+.fits{display:grid;gap:0 24px}
+.fitc{display:flex;gap:16px;padding:16px 0;border-top:1px solid var(--g200)}
+.fitc .dim{flex:0 0 112px;width:112px;height:112px}
+.fitc .ft{flex:1;min-width:0}
+.fitc .ft b{display:block;line-height:1.5}
+.fitc .ft b a{display:inline-block;padding:4px 0}
+.dm{display:block;font-size:14px;color:var(--g700)}
+.dim{display:block;background:#fff;border:1px solid var(--g200)}
+.dim .grid{fill:none;stroke:var(--g200);stroke-width:1;vector-effect:non-scaling-stroke}
+.dim .body{fill:var(--key);fill-opacity:.18;stroke:var(--key);stroke-width:2;vector-effect:non-scaling-stroke}
+.dim .space{fill:none;stroke:var(--g900);stroke-width:2;stroke-dasharray:5 4;vector-effect:non-scaling-stroke}
+.res{margin:4px 0;font-weight:700;color:var(--g900)}
+.res:empty{display:none}
+.res.ok::before,.res.tight::before{content:"○ ";color:#197a4b}
+.res.ng::before{content:"× ";color:#ce0000}
+.duo-s{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.duo-h{font-size:14px;font-weight:700;color:var(--g700);margin-top:16px;padding-top:12px;border-top:1px solid var(--g200)}
+.duo-r{display:grid;grid-template-columns:1fr 1fr;gap:12px;color:var(--g900)}
+.duo .fn{margin-top:16px}
+.duo .shop a{flex:1}
+.list.pic a{justify-content:flex-start}
+.list.pic a>span{flex:1;min-width:0}
+.list.pic .dim{flex:0 0 72px;width:72px;height:72px}
+.rooms{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:8px}
+.rc{flex:0 0 min(200px,58%);scroll-snap-align:start;font-weight:700;line-height:1.5}
+.rc img{width:100%;margin-bottom:8px}
+.rooms.wrapg{display:grid;grid-template-columns:repeat(2,1fr);overflow:visible}
+@media(max-width:767px){
+  .site-h .wrap{gap:4px}.gnav{gap:12px}.gnav a{font-size:14px}
+  .stick{padding:0;overflow:hidden}
+  .stick a{flex:1;display:flex;align-items:center;justify-content:center;min-height:48px;color:#fff;text-decoration:none}
+  .stick a:visited{color:#fff}
+  .stick.shopbar{background:#fff;border:1px solid var(--g600);gap:8px;padding:6px 6px 6px 12px}
+  .stick.shopbar span{flex:1.2;min-width:0;font-size:14px;line-height:1.3;color:var(--g900)}
+  .stick.shopbar a{background:var(--key);border-radius:var(--r);min-height:44px}
+}
+@media(min-width:768px){
+  .fits{grid-template-columns:repeat(3,1fr)}
+  .fitc{flex-direction:column}
+  .fitc .dim{flex-basis:160px;width:160px;height:160px}
+  .rooms.wrapg{grid-template-columns:repeat(3,1fr)}
+}
+.fin label span{white-space:nowrap}.fin input{flex:1}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.hero h1 br{display:none}
+@media(max-width:767px){.hero{padding-top:16px}.themes{gap:12px}.card{padding:8px 8px 12px;gap:4px}}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://rakusuru-tools.github.io/"}, {"@type": "ListItem", "position": 2, "name": "電気代計算", "item": "https://rakusuru-tools.github.io/tools/denki/"}]}</script><script src="/site.js" defer></script></head>
+<body><header class="site-h"><div class="wrap"><a class="logo" href="/">ラクする道具箱</a><nav class="gnav"><a href="/guide/">選び方</a><a href="/tools/okeru/">置けるか</a><a href="/tools/denki/">電気代</a></nav></div></header><main class="wrap">
 <nav class="crumb" aria-label="パンくず"><a href="/">ホーム</a> ＞ 電気代計算</nav>
 <p class="pr"><b>広告</b>このページには広告（PR）を含みます。Amazonのアソシエイトとして、ラクする道具箱は適格販売により収入を得ています。</p>
 <h1>電気代かんたん計算</h1>
 <div class="meta"><span class="tag">ツール</span><span>暖房小物の電気代の上限の目安</span></div>
 <p class="lead">電気あんかなど、消費電力（W）が分かる道具の電気代を、使う時間と日数から計算します。入力した数字はこの端末の中だけで計算し、送信しません。</p>
 <div class="tool">
-<label for="dev">道具を選ぶ</label><select id="dev"><option value="60">山善 電気あんか 平形 YDW-H608D（60W）</option><option value="60">山善 電気あんか 山形 YDW-Y608D（60W）</option><option value="20">山善 電気あんか ソフト YDW-S208D（20W）</option><option value="0">自分で入れる（W）</option></select>
+<label for="dev">道具を選ぶ</label><select id="dev"><option value="YDW-H608D" data-w="60" data-g="electric-anka-types">山善 電気あんか 平形 YDW-H608D（60W）</option><option value="YDW-Y608D" data-w="60" data-g="electric-anka-types">山善 電気あんか 山形 YDW-Y608D（60W）</option><option value="YDW-S208D" data-w="20" data-g="electric-anka-types">山善 電気あんか ソフト YDW-S208D（20W）</option><option value="YMK-FK50E" data-w="50" data-g="electric-blanket-size">山善 電気掛敷毛布 YMK-FK50E（共用型番のページの記載）（50W）</option><option value="EUC-101" data-w="160" data-g="hot-carpet-size">山善 ホットカーペット 1畳 EUC-101（160W）</option><option value="NUMF-E207" data-w="500" data-g="hot-carpet-size">山善 ホットカーペット 2畳 NUMF-E207（500W）</option><option value="DC-2NK" data-w="490" data-g="hot-carpet-size">パナソニック 着せかえカーペット用ヒーター DC-2NK（490W）</option><option value="" data-w="0">自分で入れる（W）</option></select>
 <label for="w">消費電力（W）</label><input id="w" type="number" min="0" max="2000" value="60">
 <label for="h">1日の使用時間：<span id="hv"></span></label><input id="h" type="range" min="1" max="24" value="8">
 <label for="d">使う日数：<span id="dv"></span></label><input id="d" type="range" min="1" max="120" value="30">
 <label for="u">電気料金の単価（1kWhあたりの円）</label><input id="u" type="number" min="1" max="100" value="31">
 <p class="small">単価は契約によって違います。お手元の請求書の数字に変えてください（初期値は目安です）。</p>
 <div class="out"><div><span>使う電気の量</span><b id="o1"></b></div><div><span>電気代（期間の合計）</span><b id="o2"></b></div><div><span>1日あたり</span><b id="o3"></b></div></div>
+<p id="lk"><a class="btn" href="/guide/electric-anka-types/#products">この道具の説明を見る</a></p>
 </div>
 <div class="method">計算式：消費電力（W）÷1000 × 使用時間 × 日数 × 単価。電気あんかなどは温度調節で入り切りするため、実際の電気代はこの数字より小さくなるのがふつうです。ここに出る金額は「多くてもこのくらい」という上限の目安です。</div>
-<h2>この計算の数字の出どころ</h2><ul><li><a href="https://book.yamazen.co.jp/product/detail/I00003646" rel="noopener nofollow" target="_blank">山善 電気あんか 平形 YDW-H608D</a>（消費電力 60W）</li><li><a href="https://book.yamazen.co.jp/product/detail/I00004148" rel="noopener nofollow" target="_blank">山善 電気あんか 山形 YDW-Y608D</a>（消費電力 60W）</li><li><a href="https://book.yamazen.co.jp/product/detail/I00003645" rel="noopener nofollow" target="_blank">山善 電気あんか ソフト YDW-S208D</a>（消費電力 20W）</li></ul>
+<h2>この計算の数字の出どころ</h2><ul><li><a href="https://book.yamazen.co.jp/product/detail/I00003646" rel="noopener nofollow" target="_blank">山善 電気あんか 平形 YDW-H608D</a>（消費電力 60W）</li><li><a href="https://book.yamazen.co.jp/product/detail/I00004148" rel="noopener nofollow" target="_blank">山善 電気あんか 山形 YDW-Y608D</a>（消費電力 60W）</li><li><a href="https://book.yamazen.co.jp/product/detail/I00003645" rel="noopener nofollow" target="_blank">山善 電気あんか ソフト YDW-S208D</a>（消費電力 20W）</li><li><a href="https://book.yamazen.co.jp/product/detail/I00009304" rel="noopener nofollow" target="_blank">山善 電気掛敷毛布 YMK-FK50E（共用型番のページの記載）</a>（消費電力 50W）</li><li><a href="https://item.rakuten.co.jp/e-kurashi/qr841/" rel="noopener nofollow" target="_blank">山善 ホットカーペット 1畳 EUC-101</a>（消費電力 160W）</li><li><a href="https://book.yamazen.co.jp/product/detail/I00008505" rel="noopener nofollow" target="_blank">山善 ホットカーペット 2畳 NUMF-E207</a>（消費電力 500W）</li><li><a href="https://panasonic.jp/danbo/products/DC-2NK/spec.html" rel="noopener nofollow" target="_blank">パナソニック 着せかえカーペット用ヒーター DC-2NK</a>（消費電力 490W）</li></ul>
 <h2>あわせて読みたい</h2><div class="related"><a href="/guide/electric-anka-types/">電気あんかの選び方｜平形・山形・ソフトの違い</a><a href="/guide/electric-blanket-size/">電気毛布のサイズの選び方</a></div><script>
 (function(){var $=function(i){return document.getElementById(i)};
-function f(){var dv=+$('dev').value;if(dv){$('w').value=dv;}$('w').disabled=dv!==0;
+function f(){var o=$('dev').selectedOptions[0],dv=+o.dataset.w;$('lk').hidden=!o.dataset.g;if(o.dataset.g)$('lk').firstChild.href='/guide/'+o.dataset.g+'/#products';if(dv){$('w').value=dv;}$('w').disabled=dv!==0;
 var w=+$('w').value||0,h=+$('h').value,d=+$('d').value,u=+$('u').value||0;
 $('hv').textContent=h+' 時間';$('dv').textContent=d+' 日';
 var kwh=w/1000*h*d,yen=kwh*u;
 $('o1').textContent=kwh.toFixed(1)+' kWh';$('o2').textContent=Math.round(yen).toLocaleString()+' 円';$('o3').textContent=Math.round(yen/d).toLocaleString()+' 円';}
+var m=new URLSearchParams(location.search).get('m');if(m)[].forEach.call($('dev').options,function(o){if(o.value===m)o.selected=true});
 ['dev','w','h','d','u'].forEach(function(i){$(i).addEventListener('input',f)});f();})();
 </script>
-</main><footer><div class="wrap"><b>ラクする道具箱</b><br>Amazonのアソシエイトとして、ラクする道具箱は適格販売により収入を得ています。紹介リンクには広告（PR）を含みます。<div class="fl"><a href="/">トップ</a><a href="/guide/">選び方ガイド</a><a href="/tools/denki/">電気代計算</a><a href="/#themes">テーマ</a></div><p>記事の作り方：メーカー公式ページなどで確かめた仕様を、同じ基準で並べています。価格・星の数・順位は書きません。</p></div></footer>
+</main><footer><div class="wrap"><b>ラクする道具箱</b><br>Amazonのアソシエイトとして、ラクする道具箱は適格販売により収入を得ています。紹介リンクには広告（PR）を含みます。<div class="fl"><a href="/">トップ</a><a href="/guide/">選び方ガイド</a><a href="/tools/okeru/">置けるか調べる</a><a href="/tools/denki/">電気代計算</a><a href="/#themes">テーマ</a><a href="/about/">このサイトについて</a></div><p>記事の作り方：メーカー公式ページなどで確かめた仕様を、同じ基準で並べています。価格・星の数・順位は書きません。</p></div></footer>
 </body></html>

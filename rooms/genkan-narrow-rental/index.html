@@ -187,31 +187,89 @@ sup{font-size:14px;line-height:0}
 .shots img,.pimg img{max-width:100%;height:auto}
 .shots figcaption{font-size:14px;margin-top:4px}
 .pimg{margin:12px 0;text-align:center;max-width:260px}
-</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://rakusuru-tools.github.io/"}, {"@type": "ListItem", "position": 2, "name": "玄関・机・収納", "item": "https://rakusuru-tools.github.io/c/shuno/"}, {"@type": "ListItem", "position": 3, "name": "賃貸の狭い玄関に足す3点：靴の置き場・傘の定位置・足元の灯り", "item": "https://rakusuru-tools.github.io/rooms/genkan-narrow-rental/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "賃貸の狭い玄関に足す3点：靴の置き場・傘の定位置・足元の灯り", "description": "靴が出しっぱなし、傘の置き場がない、夜は足元が見えにくい。狭い玄関に、置く・付けるで足せる物を3つ、商品ページの情報で選びました。どれも壁に穴を開けない想定ですが、傘ホルダーは磁石がつくドアが必要です。", "image": ["https://rakusuru-tools.github.io/rooms/genkan-narrow-rental/hero.jpg"], "datePublished": "2026-12-15", "dateModified": "2026-12-15", "author": {"@type": "Organization", "name": "ラクする道具箱", "url": "https://rakusuru-tools.github.io/"}, "publisher": {"@type": "Organization", "name": "ラクする道具箱", "url": "https://rakusuru-tools.github.io/"}, "mainEntityOfPage": "https://rakusuru-tools.github.io/rooms/genkan-narrow-rental/", "inLanguage": "ja"}</script></head>
-<body><header class="site-h"><div class="wrap"><a class="logo" href="/">ラクする道具箱</a><nav class="gnav"><a href="/guide/">選び方</a><a href="/tools/denki/">電気代計算</a><a href="/#themes">テーマ</a></nav></div></header><main class="wrap">
+
+/* 2026-12-28 置けるか・2つを並べる・下の店ボタン・絵つきの一覧 */
+[hidden]{display:none!important}
+.fin{display:flex;gap:12px;max-width:480px}
+.fin label,.catl{flex:1;font-weight:700;color:var(--g900)}
+.fin label span{display:flex;align-items:center;gap:4px;font-weight:400}
+.fin input,.catl select,.duo-s select{width:100%;min-width:0;min-height:48px;font:inherit;color:var(--g900);padding:8px;border:1px solid var(--g600);border-radius:var(--r);background:#fff}
+.catl{display:block;max-width:480px;margin-top:12px}
+.fitstart{max-width:480px}
+.fitstart .btn{width:100%;margin-top:16px;font-family:inherit;font-size:16px;cursor:pointer}
+.fits{display:grid;gap:0 24px}
+.fitc{display:flex;gap:16px;padding:16px 0;border-top:1px solid var(--g200)}
+.fitc .dim{flex:0 0 112px;width:112px;height:112px}
+.fitc .ft{flex:1;min-width:0}
+.fitc .ft b{display:block;line-height:1.5}
+.fitc .ft b a{display:inline-block;padding:4px 0}
+.dm{display:block;font-size:14px;color:var(--g700)}
+.dim{display:block;background:#fff;border:1px solid var(--g200)}
+.dim .grid{fill:none;stroke:var(--g200);stroke-width:1;vector-effect:non-scaling-stroke}
+.dim .body{fill:var(--key);fill-opacity:.18;stroke:var(--key);stroke-width:2;vector-effect:non-scaling-stroke}
+.dim .space{fill:none;stroke:var(--g900);stroke-width:2;stroke-dasharray:5 4;vector-effect:non-scaling-stroke}
+.res{margin:4px 0;font-weight:700;color:var(--g900)}
+.res:empty{display:none}
+.res.ok::before,.res.tight::before{content:"○ ";color:#197a4b}
+.res.ng::before{content:"× ";color:#ce0000}
+.duo-s{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.duo-h{font-size:14px;font-weight:700;color:var(--g700);margin-top:16px;padding-top:12px;border-top:1px solid var(--g200)}
+.duo-r{display:grid;grid-template-columns:1fr 1fr;gap:12px;color:var(--g900)}
+.duo .fn{margin-top:16px}
+.duo .shop a{flex:1}
+.list.pic a{justify-content:flex-start}
+.list.pic a>span{flex:1;min-width:0}
+.list.pic .dim{flex:0 0 72px;width:72px;height:72px}
+.rooms{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:8px}
+.rc{flex:0 0 min(200px,58%);scroll-snap-align:start;font-weight:700;line-height:1.5}
+.rc img{width:100%;margin-bottom:8px}
+.rooms.wrapg{display:grid;grid-template-columns:repeat(2,1fr);overflow:visible}
+@media(max-width:767px){
+  .site-h .wrap{gap:4px}.gnav{gap:12px}.gnav a{font-size:14px}
+  .stick{padding:0;overflow:hidden}
+  .stick a{flex:1;display:flex;align-items:center;justify-content:center;min-height:48px;color:#fff;text-decoration:none}
+  .stick a:visited{color:#fff}
+  .stick.shopbar{background:#fff;border:1px solid var(--g600);gap:8px;padding:6px 6px 6px 12px}
+  .stick.shopbar span{flex:1.2;min-width:0;font-size:14px;line-height:1.3;color:var(--g900)}
+  .stick.shopbar a{background:var(--key);border-radius:var(--r);min-height:44px}
+}
+@media(min-width:768px){
+  .fits{grid-template-columns:repeat(3,1fr)}
+  .fitc{flex-direction:column}
+  .fitc .dim{flex-basis:160px;width:160px;height:160px}
+  .rooms.wrapg{grid-template-columns:repeat(3,1fr)}
+}
+.fin label span{white-space:nowrap}.fin input{flex:1}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.hero h1 br{display:none}
+@media(max-width:767px){.hero{padding-top:16px}.themes{gap:12px}.card{padding:8px 8px 12px;gap:4px}}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://rakusuru-tools.github.io/"}, {"@type": "ListItem", "position": 2, "name": "玄関・机・収納", "item": "https://rakusuru-tools.github.io/c/shuno/"}, {"@type": "ListItem", "position": 3, "name": "賃貸の狭い玄関に足す3点：靴の置き場・傘の定位置・足元の灯り", "item": "https://rakusuru-tools.github.io/rooms/genkan-narrow-rental/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "賃貸の狭い玄関に足す3点：靴の置き場・傘の定位置・足元の灯り", "description": "靴が出しっぱなし、傘の置き場がない、夜は足元が見えにくい。狭い玄関に、置く・付けるで足せる物を3つ、商品ページの情報で選びました。どれも壁に穴を開けない想定ですが、傘ホルダーは磁石がつくドアが必要です。", "image": ["https://rakusuru-tools.github.io/rooms/genkan-narrow-rental/hero.jpg"], "datePublished": "2026-12-15", "dateModified": "2026-12-15", "author": {"@type": "Organization", "name": "ラクする道具箱", "url": "https://rakusuru-tools.github.io/"}, "publisher": {"@type": "Organization", "name": "ラクする道具箱", "url": "https://rakusuru-tools.github.io/"}, "mainEntityOfPage": "https://rakusuru-tools.github.io/rooms/genkan-narrow-rental/", "inLanguage": "ja"}</script><script src="/site.js" defer></script></head>
+<body><header class="site-h"><div class="wrap"><a class="logo" href="/">ラクする道具箱</a><nav class="gnav"><a href="/guide/">選び方</a><a href="/tools/okeru/">置けるか</a><a href="/tools/denki/">電気代</a></nav></div></header><main class="wrap">
 <nav class="crumb" aria-label="パンくず"><a href="/">ホーム</a> ＞ <a href="/c/shuno/">玄関・机・収納</a> ＞ 賃貸の狭い玄関に足す3点：靴の置き場・傘の定位置・足元の灯り</nav>
 <p class="pr"><b>広告</b>このページには広告（PR）を含みます。Amazonのアソシエイトとして、ラクする道具箱は適格販売により収入を得ています。</p>
 <div class="room-head"><div><h1>賃貸の狭い玄関に足す3点：靴の置き場・傘の定位置・足元の灯り</h1>
 <p class="lead">靴が出しっぱなし、傘の置き場がない、夜は足元が見えにくい。狭い玄関に、置く・付けるで足せる物を3つ、商品ページの情報で選びました。どれも壁に穴を開けない想定ですが、傘ホルダーは磁石がつくドアが必要です。</p></div>
 <figure><img src="hero.jpg" alt="賃貸の狭い玄関に足す3点：靴の置き場・傘の定位置・足元の灯りのイメージ" width="1000" height="1333"><figcaption>※画像はAI生成イメージで、写っている物は実際の商品ではありません。</figcaption></figure></div>
-<div class="narrow"><h2>この部屋の道具</h2>
-<div class="item"><div class="use">靴の置き場</div><h3>山崎実業 伸縮シューズラック 3段 フレーム ホワイト</h3>
-<div class="btns"><a class="btn" href="https://www.amazon.co.jp/dp/B00AZFYXQW?tag=rakusurudougu-site-22" rel="sponsored noopener" target="_blank">Amazonで商品ページを見る</a></div>
+<div class="narrow"><div id="choose" class="choose"><div class="t">この部屋の道具（押すと説明へ）</div><a href="#p1"><span>靴の置き場</span><b>山崎実業 伸縮シューズラック 3段 フレーム ホワイト ›</b></a><a href="#p2"><span>傘の定位置</span><b>山崎実業 トレー付きマグネット アンブレラホルダー ホワイト ›</b></a><a href="#p3"><span>足元の灯り</span><b>FLTP 人感センサーライト 30cm 1本 ホワイト ›</b></a></div>
+<h2>道具の説明</h2>
+<div class="item" id="p1" data-short="靴の置き場"><div class="use">靴の置き場</div><h3>山崎実業 伸縮シューズラック 3段 フレーム ホワイト</h3>
+<div class="btns"><a class="btn" id="itm-p1-az" href="https://www.amazon.co.jp/dp/B00AZFYXQW?tag=rakusurudougu-site-22" rel="sponsored noopener" target="_blank">Amazonで商品ページを見る</a></div>
 <div class="two"><div class="nofit"><h4>買う前に確認すること</h4><ul><li>奥行25cmを置いても、ドアの開け閉めや出入りのじゃまにならないか</li><li>置きたい場所の幅が41cm以上あるか</li></ul></div><div class="fit"><h4>こんな人に</h4><ul><li>靴がたたきに出しっぱなしになる</li><li>玄関の幅に合わせて長さを決めたい</li></ul></div></div>
 <h4>商品ページで確かめたこと <span class="fn">（2026-12-15）</span></h4><ul><li>幅約41〜70×奥行25×高さ46cm。幅を玄関に合わせて伸び縮みできる</li><li>収納の目安はシューズ約12足、ヒール約16足（靴のサイズで変わる）</li><li>スチール製の組立式。重さ約2kg、耐荷重は1段につき約3kg</li></ul>
-<p class="fn">価格・在庫・サイズの最新の情報は、商品ページでご確認ください。</p></div><div class="item"><div class="use">傘の定位置</div><h3>山崎実業 トレー付きマグネット アンブレラホルダー ホワイト</h3>
-<div class="btns"><a class="btn" href="https://www.amazon.co.jp/dp/B086T5N6HR?tag=rakusurudougu-site-22" rel="sponsored noopener" target="_blank">Amazonで商品ページを見る</a></div>
+<p class="fn">価格・在庫・サイズの最新の情報は、商品ページでご確認ください。</p></div><div class="item" id="p2" data-short="傘の定位置"><div class="use">傘の定位置</div><h3>山崎実業 トレー付きマグネット アンブレラホルダー ホワイト</h3>
+<div class="btns"><a class="btn" id="itm-p2-az" href="https://www.amazon.co.jp/dp/B086T5N6HR?tag=rakusurudougu-site-22" rel="sponsored noopener" target="_blank">Amazonで商品ページを見る</a></div>
 <div class="two"><div class="nofit"><h4>買う前に確認すること</h4><ul><li>玄関ドアに磁石がつくか</li><li>傘をかけた状態で、ドアの開け閉めに当たらないか</li></ul></div><div class="fit"><h4>こんな人に</h4><ul><li>傘立てを床に置く場所がない</li><li>出かける前に取る小物の置き場がほしい</li></ul></div></div>
 <h4>商品ページで確かめたこと <span class="fn">（2026-12-15）</span></h4><ul><li>スチール製の玄関扉にマグネットで付ける</li><li>長傘・折り畳み傘をかけられる。小物を置けるトレー付きで、フックも付属</li><li>約幅20×奥行7×高さ9.5cm。耐荷重は本体約2kg、フック約250g（静止した状態）</li></ul>
-<p class="fn">価格・在庫・サイズの最新の情報は、商品ページでご確認ください。</p></div><div class="item"><div class="use">足元の灯り</div><h3>FLTP 人感センサーライト 30cm 1本 ホワイト</h3>
-<div class="btns"><a class="btn" href="https://www.amazon.co.jp/dp/B0GWJQDM9H?tag=rakusurudougu-site-22" rel="sponsored noopener" target="_blank">Amazonで商品ページを見る</a></div>
+<p class="fn">価格・在庫・サイズの最新の情報は、商品ページでご確認ください。</p></div><div class="item" id="p3" data-short="足元の灯り"><div class="use">足元の灯り</div><h3>FLTP 人感センサーライト 30cm 1本 ホワイト</h3>
+<div class="btns"><a class="btn" id="itm-p3-az" href="https://www.amazon.co.jp/dp/B0GWJQDM9H?tag=rakusurudougu-site-22" rel="sponsored noopener" target="_blank">Amazonで商品ページを見る</a></div>
 <div class="two"><div class="nofit"><h4>買う前に確認すること</h4><ul><li>金属プレートを貼れる面があるか（賃貸では、はがした跡に注意）</li><li>充電して使うので、ときどき取り外して充電する</li></ul></div><div class="fit"><h4>こんな人に</h4><ul><li>帰ったときに玄関が暗い</li><li>コンセントや工事なしで灯りを足したい</li></ul></div></div>
 <h4>商品ページで確かめたこと <span class="fn">（2026-12-15）</span></h4><ul><li>AUTOモードは、暗い場所で人の動きを感知すると点き、動きがなくなると約25秒後に消える</li><li>厚さ約9mm、長さ30cm。Type-C充電式で配線工事は不要</li><li>光の色は3000K・4000K・6000Kの3色。付属の金属プレートを貼り、マグネットで付ける</li></ul>
 <p class="fn">価格・在庫・サイズの最新の情報は、商品ページでご確認ください。</p></div>
+<h2 id="fit">置けるか確かめる</h2><form class="fitbox" data-mode="place"><p>置きたい場所の寸法を入れると、置けるかどうかと、すき間が分かります。</p><div class="fin"><label>幅<span><input name="w" type="number" inputmode="decimal" min="0" max="1000" step="0.1">cm</span></label><label>奥行<span><input name="d" type="number" inputmode="decimal" min="0" max="1000" step="0.1">cm</span></label><label>高さ<span><input name="h" type="number" inputmode="decimal" min="0" max="1000" step="0.1">cm</span></label></div><p class="fn">図は上から見た大きさで、縮尺はそろえています。1マス＝10cm、点線＝入れた寸法。数字は送信しません。</p><div class="fits"><div class="fitc" data-w="41" data-d="25" data-h="46" data-cat=""><svg class="dim" data-s="47.15" viewBox="-23.575 -23.575 47.15 47.15" role="img" aria-label="靴の置き場を上から見た大きさ。幅41×奥行25×高さ46cm"><defs><pattern id="grfit1" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" class="grid"/></pattern></defs><rect x="-500" y="-500" width="1000" height="1000" fill="url(#grfit1)"/><rect class="body" x="-20.5" y="-12.5" width="41" height="25"/><rect class="space" style="display:none"/></svg><div class="ft"><b><a href="#p1">靴の置き場</a></b><span class="dm">幅41×奥行25×高さ46cm</span><p class="res" aria-live="polite"></p><p class="fn">幅は約41〜70cmに変えられます。いちばん短い41cmで判定しています。</p><div class="shop"><a id="fit-p1-az" href="https://www.amazon.co.jp/dp/B00AZFYXQW?tag=rakusurudougu-site-22" rel="sponsored noopener" target="_blank">Amazon</a> </div></div></div></div><p class="fn">判定は本体の寸法だけです。ふたの開け閉め、放熱、燃える物から離す距離は含みません。</p></form>
 
 <h2>あわせて読みたい</h2>
 <div class="related"><a href="/rooms/entrance-mat-gray/">雨と雪の日の玄関に、薄いマットを1枚</a><a href="/rooms/storage-basket-natural/">出しっぱなしの小物は、棚のかごにまとめる</a><a href="/rooms/fireplace-heater-room/">6畳の賃貸にも置ける、電気暖炉（暖炉型ヒーター）3つ</a></div>
 <h2>ほかの部屋のアイデア</h2>
-<p><a href="https://jp.pinterest.com/rakusuru_dougubako/一人暮らし-インテリア-ワンルーム/">Pinterestのボード「一人暮らし インテリア ワンルーム」</a>／<a href="/">トップへ</a></p></div>
-</main><footer><div class="wrap"><b>ラクする道具箱</b><br>Amazonのアソシエイトとして、ラクする道具箱は適格販売により収入を得ています。紹介リンクには広告（PR）を含みます。<div class="fl"><a href="/">トップ</a><a href="/guide/">選び方ガイド</a><a href="/tools/denki/">電気代計算</a><a href="/#themes">テーマ</a></div><p>記事の作り方：メーカー公式ページなどで確かめた仕様を、同じ基準で並べています。価格・星の数・順位は書きません。</p></div></footer>
+<p><a href="https://jp.pinterest.com/rakusuru_dougubako/一人暮らし-インテリア-ワンルーム/">Pinterestのボード「一人暮らし インテリア ワンルーム」</a>／<a href="/">トップへ</a></p></div><div class="stick"><a href="#choose">この部屋の道具を見る</a></div>
+</main><footer><div class="wrap"><b>ラクする道具箱</b><br>Amazonのアソシエイトとして、ラクする道具箱は適格販売により収入を得ています。紹介リンクには広告（PR）を含みます。<div class="fl"><a href="/">トップ</a><a href="/guide/">選び方ガイド</a><a href="/tools/okeru/">置けるか調べる</a><a href="/tools/denki/">電気代計算</a><a href="/#themes">テーマ</a><a href="/about/">このサイトについて</a></div><p>記事の作り方：メーカー公式ページなどで確かめた仕様を、同じ基準で並べています。価格・星の数・順位は書きません。</p></div></footer>
 </body></html>

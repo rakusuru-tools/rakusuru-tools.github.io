@@ -187,31 +187,89 @@ sup{font-size:14px;line-height:0}
 .shots img,.pimg img{max-width:100%;height:auto}
 .shots figcaption{font-size:14px;margin-top:4px}
 .pimg{margin:12px 0;text-align:center;max-width:260px}
-</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://rakusuru-tools.github.io/"}, {"@type": "ListItem", "position": 2, "name": "寒さ対策", "item": "https://rakusuru-tools.github.io/c/samusa/"}, {"@type": "ListItem", "position": 3, "name": "暖房をつけても足元が寒いときの、窓ぎわに立てるボード", "item": "https://rakusuru-tools.github.io/rooms/window-cold-board/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "暖房をつけても足元が寒いときの、窓ぎわに立てるボード", "description": "部屋は暖めているのに足元だけ冷えるなら、窓やサッシからのすきま風・冷気が原因のことがあります。窓ぎわに立て掛けて使う断熱パネルを、高さと厚さの違う3種類について、商品ページの情報で比べました。", "image": ["https://rakusuru-tools.github.io/rooms/window-cold-board/hero.jpg"], "datePublished": "2026-12-14", "dateModified": "2026-12-14", "author": {"@type": "Organization", "name": "ラクする道具箱", "url": "https://rakusuru-tools.github.io/"}, "publisher": {"@type": "Organization", "name": "ラクする道具箱", "url": "https://rakusuru-tools.github.io/"}, "mainEntityOfPage": "https://rakusuru-tools.github.io/rooms/window-cold-board/", "inLanguage": "ja"}</script></head>
-<body><header class="site-h"><div class="wrap"><a class="logo" href="/">ラクする道具箱</a><nav class="gnav"><a href="/guide/">選び方</a><a href="/tools/denki/">電気代計算</a><a href="/#themes">テーマ</a></nav></div></header><main class="wrap">
+
+/* 2026-12-28 置けるか・2つを並べる・下の店ボタン・絵つきの一覧 */
+[hidden]{display:none!important}
+.fin{display:flex;gap:12px;max-width:480px}
+.fin label,.catl{flex:1;font-weight:700;color:var(--g900)}
+.fin label span{display:flex;align-items:center;gap:4px;font-weight:400}
+.fin input,.catl select,.duo-s select{width:100%;min-width:0;min-height:48px;font:inherit;color:var(--g900);padding:8px;border:1px solid var(--g600);border-radius:var(--r);background:#fff}
+.catl{display:block;max-width:480px;margin-top:12px}
+.fitstart{max-width:480px}
+.fitstart .btn{width:100%;margin-top:16px;font-family:inherit;font-size:16px;cursor:pointer}
+.fits{display:grid;gap:0 24px}
+.fitc{display:flex;gap:16px;padding:16px 0;border-top:1px solid var(--g200)}
+.fitc .dim{flex:0 0 112px;width:112px;height:112px}
+.fitc .ft{flex:1;min-width:0}
+.fitc .ft b{display:block;line-height:1.5}
+.fitc .ft b a{display:inline-block;padding:4px 0}
+.dm{display:block;font-size:14px;color:var(--g700)}
+.dim{display:block;background:#fff;border:1px solid var(--g200)}
+.dim .grid{fill:none;stroke:var(--g200);stroke-width:1;vector-effect:non-scaling-stroke}
+.dim .body{fill:var(--key);fill-opacity:.18;stroke:var(--key);stroke-width:2;vector-effect:non-scaling-stroke}
+.dim .space{fill:none;stroke:var(--g900);stroke-width:2;stroke-dasharray:5 4;vector-effect:non-scaling-stroke}
+.res{margin:4px 0;font-weight:700;color:var(--g900)}
+.res:empty{display:none}
+.res.ok::before,.res.tight::before{content:"○ ";color:#197a4b}
+.res.ng::before{content:"× ";color:#ce0000}
+.duo-s{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.duo-h{font-size:14px;font-weight:700;color:var(--g700);margin-top:16px;padding-top:12px;border-top:1px solid var(--g200)}
+.duo-r{display:grid;grid-template-columns:1fr 1fr;gap:12px;color:var(--g900)}
+.duo .fn{margin-top:16px}
+.duo .shop a{flex:1}
+.list.pic a{justify-content:flex-start}
+.list.pic a>span{flex:1;min-width:0}
+.list.pic .dim{flex:0 0 72px;width:72px;height:72px}
+.rooms{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:8px}
+.rc{flex:0 0 min(200px,58%);scroll-snap-align:start;font-weight:700;line-height:1.5}
+.rc img{width:100%;margin-bottom:8px}
+.rooms.wrapg{display:grid;grid-template-columns:repeat(2,1fr);overflow:visible}
+@media(max-width:767px){
+  .site-h .wrap{gap:4px}.gnav{gap:12px}.gnav a{font-size:14px}
+  .stick{padding:0;overflow:hidden}
+  .stick a{flex:1;display:flex;align-items:center;justify-content:center;min-height:48px;color:#fff;text-decoration:none}
+  .stick a:visited{color:#fff}
+  .stick.shopbar{background:#fff;border:1px solid var(--g600);gap:8px;padding:6px 6px 6px 12px}
+  .stick.shopbar span{flex:1.2;min-width:0;font-size:14px;line-height:1.3;color:var(--g900)}
+  .stick.shopbar a{background:var(--key);border-radius:var(--r);min-height:44px}
+}
+@media(min-width:768px){
+  .fits{grid-template-columns:repeat(3,1fr)}
+  .fitc{flex-direction:column}
+  .fitc .dim{flex-basis:160px;width:160px;height:160px}
+  .rooms.wrapg{grid-template-columns:repeat(3,1fr)}
+}
+.fin label span{white-space:nowrap}.fin input{flex:1}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.hero h1 br{display:none}
+@media(max-width:767px){.hero{padding-top:16px}.themes{gap:12px}.card{padding:8px 8px 12px;gap:4px}}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://rakusuru-tools.github.io/"}, {"@type": "ListItem", "position": 2, "name": "寒さ対策", "item": "https://rakusuru-tools.github.io/c/samusa/"}, {"@type": "ListItem", "position": 3, "name": "暖房をつけても足元が寒いときの、窓ぎわに立てるボード", "item": "https://rakusuru-tools.github.io/rooms/window-cold-board/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "暖房をつけても足元が寒いときの、窓ぎわに立てるボード", "description": "部屋は暖めているのに足元だけ冷えるなら、窓やサッシからのすきま風・冷気が原因のことがあります。窓ぎわに立て掛けて使う断熱パネルを、高さと厚さの違う3種類について、商品ページの情報で比べました。", "image": ["https://rakusuru-tools.github.io/rooms/window-cold-board/hero.jpg"], "datePublished": "2026-12-14", "dateModified": "2026-12-14", "author": {"@type": "Organization", "name": "ラクする道具箱", "url": "https://rakusuru-tools.github.io/"}, "publisher": {"@type": "Organization", "name": "ラクする道具箱", "url": "https://rakusuru-tools.github.io/"}, "mainEntityOfPage": "https://rakusuru-tools.github.io/rooms/window-cold-board/", "inLanguage": "ja"}</script><script src="/site.js" defer></script></head>
+<body><header class="site-h"><div class="wrap"><a class="logo" href="/">ラクする道具箱</a><nav class="gnav"><a href="/guide/">選び方</a><a href="/tools/okeru/">置けるか</a><a href="/tools/denki/">電気代</a></nav></div></header><main class="wrap">
 <nav class="crumb" aria-label="パンくず"><a href="/">ホーム</a> ＞ <a href="/c/samusa/">寒さ対策</a> ＞ 暖房をつけても足元が寒いときの、窓ぎわに立てるボード</nav>
 <p class="pr"><b>広告</b>このページには広告（PR）を含みます。Amazonのアソシエイトとして、ラクする道具箱は適格販売により収入を得ています。</p>
 <div class="room-head"><div><h1>暖房をつけても足元が寒いときの、窓ぎわに立てるボード</h1>
 <p class="lead">部屋は暖めているのに足元だけ冷えるなら、窓やサッシからのすきま風・冷気が原因のことがあります。窓ぎわに立て掛けて使う断熱パネルを、高さと厚さの違う3種類について、商品ページの情報で比べました。3つとも幅は約200cm、折りたたみ式で、窓からはみ出た部分はハサミなどで切れます。色や柄は写真と違うことがあるので、商品ページの写真で確かめてください。</p></div>
 <figure><img src="hero.jpg" alt="暖房をつけても足元が寒いときの、窓ぎわに立てるボードのイメージ" width="1000" height="1333"><figcaption>※画像はAI生成イメージで、写っている物は実際の商品ではありません。</figcaption></figure></div>
-<div class="narrow"><h2>この部屋の道具</h2>
-<div class="item"><div class="use">低めで外が見やすい</div><h3>山善 窓際あったかボード L（高さ60cm・厚さ5mm）YMA-605(ST)</h3>
-<div class="btns"><a class="btn" href="https://www.amazon.co.jp/dp/B0CJQS3TRQ?tag=rakusurudougu-site-22" rel="sponsored noopener" target="_blank">Amazonで商品ページを見る</a></div>
+<div class="narrow"><div id="choose" class="choose"><div class="t">この部屋の道具（押すと説明へ）</div><a href="#p1"><span>低めで外が見やすい</span><b>山善 窓際あったかボード L YMA-605(ST) ›</b></a><a href="#p2"><span>高さがほしい</span><b>山善 窓際あったかボード LL YMA-905(ST) ›</b></a><a href="#p3"><span>厚めがいい</span><b>山善 窓際あったかボード LL YMA-908(ST) ›</b></a></div>
+<h2>道具の説明</h2>
+<div class="item" id="p1" data-short="低めで外が見やすい"><div class="use">低めで外が見やすい</div><h3>山善 窓際あったかボード L（高さ60cm・厚さ5mm）YMA-605(ST)</h3>
+<div class="btns"><a class="btn" id="itm-p1-az" href="https://www.amazon.co.jp/dp/B0CJQS3TRQ?tag=rakusurudougu-site-22" rel="sponsored noopener" target="_blank">Amazonで商品ページを見る</a></div>
 <div class="two"><div class="nofit"><h4>買う前に確認すること</h4><ul><li>窓の幅。200cmより広いと1枚では足りない</li><li>下の部分を部屋側に折り曲げて立てるので、立てたときの高さは60cmより低くなる</li></ul></div><div class="fit"><h4>こんな人に</h4><ul><li>窓の下のほうだけをふさぎたい</li><li>出し入れを軽くしたい</li></ul></div></div>
 <h4>商品ページで確かめたこと <span class="fn">（2026-12-14）</span></h4><ul><li>約 幅200×高さ60×厚さ0.5cm、重さ250g</li><li>窓際に立て掛けて、サッシからのすきま風や冷気をさえぎる（商品ページの説明）</li><li>折りたたみ式。汚れは拭いて落とせる</li></ul>
-<p class="fn">価格・在庫・サイズの最新の情報は、商品ページでご確認ください。</p></div><div class="item"><div class="use">高さがほしい</div><h3>山善 窓際あったかボード LL（高さ90cm・厚さ5mm）YMA-905(ST)</h3>
-<div class="btns"><a class="btn" href="https://www.amazon.co.jp/dp/B0CJQRM97Z?tag=rakusurudougu-site-22" rel="sponsored noopener" target="_blank">Amazonで商品ページを見る</a></div>
+<p class="fn">価格・在庫・サイズの最新の情報は、商品ページでご確認ください。</p></div><div class="item" id="p2" data-short="高さがほしい"><div class="use">高さがほしい</div><h3>山善 窓際あったかボード LL（高さ90cm・厚さ5mm）YMA-905(ST)</h3>
+<div class="btns"><a class="btn" id="itm-p2-az" href="https://www.amazon.co.jp/dp/B0CJQRM97Z?tag=rakusurudougu-site-22" rel="sponsored noopener" target="_blank">Amazonで商品ページを見る</a></div>
 <div class="two"><div class="nofit"><h4>買う前に確認すること</h4><ul><li>窓の鍵や取っ手にかからない高さか</li><li>窓を毎日開けるなら、たたむ手間が気にならないか</li></ul></div><div class="fit"><h4>こんな人に</h4><ul><li>床まである大きな窓で、高めにふさぎたい</li><li>ベッドやソファが窓のすぐ横にある</li></ul></div></div>
 <h4>商品ページで確かめたこと <span class="fn">（2026-12-14）</span></h4><ul><li>約 幅200×高さ90×厚さ0.5cm、重さ375g</li><li>材質はPETフィルムと発泡ポリエチレン</li><li>折りたたみ式。はみ出た部分はハサミなどで切れる</li></ul>
-<p class="fn">価格・在庫・サイズの最新の情報は、商品ページでご確認ください。</p></div><div class="item"><div class="use">厚めがいい</div><h3>山善 窓際あったかボード LL（高さ90cm・厚さ8mm）YMA-908(ST)</h3>
-<div class="btns"><a class="btn" href="https://www.amazon.co.jp/dp/B0CJQSMKY2?tag=rakusurudougu-site-22" rel="sponsored noopener" target="_blank">Amazonで商品ページを見る</a></div>
+<p class="fn">価格・在庫・サイズの最新の情報は、商品ページでご確認ください。</p></div><div class="item" id="p3" data-short="厚めがいい"><div class="use">厚めがいい</div><h3>山善 窓際あったかボード LL（高さ90cm・厚さ8mm）YMA-908(ST)</h3>
+<div class="btns"><a class="btn" id="itm-p3-az" href="https://www.amazon.co.jp/dp/B0CJQSMKY2?tag=rakusurudougu-site-22" rel="sponsored noopener" target="_blank">Amazonで商品ページを見る</a></div>
 <div class="two"><div class="nofit"><h4>買う前に確認すること</h4><ul><li>たたんだときも厚みが出るので、しまう場所があるか</li><li>3つの中で一番重い（500g）</li></ul></div><div class="fit"><h4>こんな人に</h4><ul><li>同じ高さ90cmで、厚いほうを選びたい</li><li>立てたままにすることが多い</li></ul></div></div>
 <h4>商品ページで確かめたこと <span class="fn">（2026-12-14）</span></h4><ul><li>約 幅200×高さ90×厚さ0.8cm、重さ500g</li><li>高さ90cmのまま、厚さが5mmのものより3mm厚い</li><li>折りたたみ式。はみ出た部分はハサミなどで切れる</li></ul>
 <p class="fn">価格・在庫・サイズの最新の情報は、商品ページでご確認ください。</p></div>
 
+<h2>くわしく比べる</h2><ul class="list pic"><li><a href="/guide/electric-anka-types/"><svg class="dim" viewBox="-17.825 -17.825 35.65 35.65" aria-hidden="true"><rect class="body o" x="-13" y="-15.5" width="26" height="31"/><rect class="body o" x="-11.5" y="-11" width="23" height="22"/><rect class="body o" x="-8" y="-11.5" width="16" height="23"/></svg><span><span class="h">電気あんかの選び方｜平形・山形・ソフトの違いを山善の公式情報で比べた</span><span class="s">電気あんかは形で使い方が変わります。山善の平形・山形・ソフトの3型番を、公式ページに載っている寸法・消費電力・温度の段階・注意書きで比べ、向く人と買う前の確認点をまとめました。</span></span></a></li><li><a href="/guide/electric-blanket-size/"><svg class="dim" viewBox="-108.1 -108.1 216.2 216.2" aria-hidden="true"><rect class="body o" x="-68.5" y="-94" width="137" height="188"/><rect class="body o" x="-65" y="-94" width="130" height="188"/><rect class="body o" x="-42.5" y="-80" width="85" height="160"/></svg><span><span class="h">電気毛布のサイズの選び方｜敷き・掛け敷きの寸法をメーカー公式情報で比べた</span><span class="s">電気毛布は「敷き専用」と「掛け敷き両用」で寸法が違います。山善とパナソニックの公式情報で、寸法・洗い方・温度の違い、向く人、買う前に確認することを比べました。</span></span></a></li><li><a href="/guide/hot-carpet-size/"><svg class="dim" viewBox="-101.2 -101.2 202.4 202.4" aria-hidden="true"><rect class="body o" x="-88" y="-88" width="176" height="176"/><rect class="body o" x="-88" y="-88" width="176" height="176"/><rect class="body o" x="-42.5" y="-85" width="85" height="170"/></svg><span><span class="h">ホットカーペットのサイズの選び方｜1畳と2畳、カバーが付くかを公式情報で比べた</span><span class="s">ホットカーペットは、同じ「1畳」「2畳」でも寸法を確かめて選びます。山善の1畳・2畳と、パナソニックの2畳ヒーター本体を、公式の寸法・消費電力・タイマーで比べました。</span></span></a></li></ul>
 <h2>あわせて読みたい</h2>
 <div class="related"><a href="/rooms/genkan-narrow-rental/">賃貸の狭い玄関に足す3点：靴の置き場・傘の定位置・足元の灯り</a><a href="/rooms/entrance-mat-gray/">雨と雪の日の玄関に、薄いマットを1枚</a><a href="/rooms/storage-basket-natural/">出しっぱなしの小物は、棚のかごにまとめる</a></div>
 <h2>ほかの部屋のアイデア</h2>
-<p><a href="https://jp.pinterest.com/rakusuru_dougubako/一人暮らし-インテリア-ワンルーム/">Pinterestのボード「一人暮らし インテリア ワンルーム」</a>／<a href="/">トップへ</a></p></div>
-</main><footer><div class="wrap"><b>ラクする道具箱</b><br>Amazonのアソシエイトとして、ラクする道具箱は適格販売により収入を得ています。紹介リンクには広告（PR）を含みます。<div class="fl"><a href="/">トップ</a><a href="/guide/">選び方ガイド</a><a href="/tools/denki/">電気代計算</a><a href="/#themes">テーマ</a></div><p>記事の作り方：メーカー公式ページなどで確かめた仕様を、同じ基準で並べています。価格・星の数・順位は書きません。</p></div></footer>
+<p><a href="https://jp.pinterest.com/rakusuru_dougubako/一人暮らし-インテリア-ワンルーム/">Pinterestのボード「一人暮らし インテリア ワンルーム」</a>／<a href="/">トップへ</a></p></div><div class="stick"><a href="#choose">この部屋の道具を見る</a></div>
+</main><footer><div class="wrap"><b>ラクする道具箱</b><br>Amazonのアソシエイトとして、ラクする道具箱は適格販売により収入を得ています。紹介リンクには広告（PR）を含みます。<div class="fl"><a href="/">トップ</a><a href="/guide/">選び方ガイド</a><a href="/tools/okeru/">置けるか調べる</a><a href="/tools/denki/">電気代計算</a><a href="/#themes">テーマ</a><a href="/about/">このサイトについて</a></div><p>記事の作り方：メーカー公式ページなどで確かめた仕様を、同じ基準で並べています。価格・星の数・順位は書きません。</p></div></footer>
 </body></html>

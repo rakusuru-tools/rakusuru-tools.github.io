@@ -187,10 +187,66 @@ sup{font-size:14px;line-height:0}
 .shots img,.pimg img{max-width:100%;height:auto}
 .shots figcaption{font-size:14px;margin-top:4px}
 .pimg{margin:12px 0;text-align:center;max-width:260px}
-</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://rakusuru-tools.github.io/"}, {"@type": "ListItem", "position": 2, "name": "キッチン", "item": "https://rakusuru-tools.github.io/c/kitchen/"}]}</script></head>
-<body><header class="site-h"><div class="wrap"><a class="logo" href="/">ラクする道具箱</a><nav class="gnav"><a href="/guide/">選び方</a><a href="/tools/denki/">電気代計算</a><a href="/#themes">テーマ</a></nav></div></header><main class="wrap">
+
+/* 2026-12-28 置けるか・2つを並べる・下の店ボタン・絵つきの一覧 */
+[hidden]{display:none!important}
+.fin{display:flex;gap:12px;max-width:480px}
+.fin label,.catl{flex:1;font-weight:700;color:var(--g900)}
+.fin label span{display:flex;align-items:center;gap:4px;font-weight:400}
+.fin input,.catl select,.duo-s select{width:100%;min-width:0;min-height:48px;font:inherit;color:var(--g900);padding:8px;border:1px solid var(--g600);border-radius:var(--r);background:#fff}
+.catl{display:block;max-width:480px;margin-top:12px}
+.fitstart{max-width:480px}
+.fitstart .btn{width:100%;margin-top:16px;font-family:inherit;font-size:16px;cursor:pointer}
+.fits{display:grid;gap:0 24px}
+.fitc{display:flex;gap:16px;padding:16px 0;border-top:1px solid var(--g200)}
+.fitc .dim{flex:0 0 112px;width:112px;height:112px}
+.fitc .ft{flex:1;min-width:0}
+.fitc .ft b{display:block;line-height:1.5}
+.fitc .ft b a{display:inline-block;padding:4px 0}
+.dm{display:block;font-size:14px;color:var(--g700)}
+.dim{display:block;background:#fff;border:1px solid var(--g200)}
+.dim .grid{fill:none;stroke:var(--g200);stroke-width:1;vector-effect:non-scaling-stroke}
+.dim .body{fill:var(--key);fill-opacity:.18;stroke:var(--key);stroke-width:2;vector-effect:non-scaling-stroke}
+.dim .space{fill:none;stroke:var(--g900);stroke-width:2;stroke-dasharray:5 4;vector-effect:non-scaling-stroke}
+.res{margin:4px 0;font-weight:700;color:var(--g900)}
+.res:empty{display:none}
+.res.ok::before,.res.tight::before{content:"○ ";color:#197a4b}
+.res.ng::before{content:"× ";color:#ce0000}
+.duo-s{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.duo-h{font-size:14px;font-weight:700;color:var(--g700);margin-top:16px;padding-top:12px;border-top:1px solid var(--g200)}
+.duo-r{display:grid;grid-template-columns:1fr 1fr;gap:12px;color:var(--g900)}
+.duo .fn{margin-top:16px}
+.duo .shop a{flex:1}
+.list.pic a{justify-content:flex-start}
+.list.pic a>span{flex:1;min-width:0}
+.list.pic .dim{flex:0 0 72px;width:72px;height:72px}
+.rooms{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:8px}
+.rc{flex:0 0 min(200px,58%);scroll-snap-align:start;font-weight:700;line-height:1.5}
+.rc img{width:100%;margin-bottom:8px}
+.rooms.wrapg{display:grid;grid-template-columns:repeat(2,1fr);overflow:visible}
+@media(max-width:767px){
+  .site-h .wrap{gap:4px}.gnav{gap:12px}.gnav a{font-size:14px}
+  .stick{padding:0;overflow:hidden}
+  .stick a{flex:1;display:flex;align-items:center;justify-content:center;min-height:48px;color:#fff;text-decoration:none}
+  .stick a:visited{color:#fff}
+  .stick.shopbar{background:#fff;border:1px solid var(--g600);gap:8px;padding:6px 6px 6px 12px}
+  .stick.shopbar span{flex:1.2;min-width:0;font-size:14px;line-height:1.3;color:var(--g900)}
+  .stick.shopbar a{background:var(--key);border-radius:var(--r);min-height:44px}
+}
+@media(min-width:768px){
+  .fits{grid-template-columns:repeat(3,1fr)}
+  .fitc{flex-direction:column}
+  .fitc .dim{flex-basis:160px;width:160px;height:160px}
+  .rooms.wrapg{grid-template-columns:repeat(3,1fr)}
+}
+.fin label span{white-space:nowrap}.fin input{flex:1}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.hero h1 br{display:none}
+@media(max-width:767px){.hero{padding-top:16px}.themes{gap:12px}.card{padding:8px 8px 12px;gap:4px}}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://rakusuru-tools.github.io/"}, {"@type": "ListItem", "position": 2, "name": "キッチン", "item": "https://rakusuru-tools.github.io/c/kitchen/"}]}</script><script src="/site.js" defer></script></head>
+<body><header class="site-h"><div class="wrap"><a class="logo" href="/">ラクする道具箱</a><nav class="gnav"><a href="/guide/">選び方</a><a href="/tools/okeru/">置けるか</a><a href="/tools/denki/">電気代</a></nav></div></header><main class="wrap">
 <nav class="crumb" aria-label="パンくず"><a href="/">ホーム</a> ＞ キッチン</nav>
 <p class="pr"><b>広告</b>このページには広告（PR）を含みます。Amazonのアソシエイトとして、ラクする道具箱は適格販売により収入を得ています。</p>
-<div class="narrow"><h1>キッチン</h1><p>朝の一杯、食卓で焼く</p><h2>比べて選ぶ</h2><ul class="list"><li><a href="/guide/electric-kettle-hitorigurashi/"><span><span class="h">一人暮らしの電気ケトルの選び方｜蒸気レス・大きめ・温度調節の3型を公式情報で比べた</span><span class="s">電気ケトルは、容量、蒸気の出方、温度を選べるかで分かれます。タイガー・象印・山善の3型番を、メーカー公式ページの仕様で比べました。</span></span></a></li><li><a href="/guide/tabletop-grill-mochi/"><span><span class="h">お餅を食卓で焼く卓上の焼き器の選び方｜ガス2つと電気1つを公式情報で比べた</span><span class="s">卓上の焼き器は、熱源がカセットガスか電気かで、置き方と注意が変わります。イワタニ2型番と山善1型番を、公式ページに載っている寸法・重さ・火力調節で比べました。</span></span></a></li></ul><h2>部屋のアイデア</h2><ul class="list"><li><a href="/rooms/coffee-mill-slim/"><span><span class="h">週末の朝の一杯を、豆から挽く</span></span></a></li><li><a href="/rooms/mochi-robata-grill/"><span><span class="h">お正月のお餅を食卓で焼く、卓上の網焼き器3つ</span></span></a></li></ul></div>
-</main><footer><div class="wrap"><b>ラクする道具箱</b><br>Amazonのアソシエイトとして、ラクする道具箱は適格販売により収入を得ています。紹介リンクには広告（PR）を含みます。<div class="fl"><a href="/">トップ</a><a href="/guide/">選び方ガイド</a><a href="/tools/denki/">電気代計算</a><a href="/#themes">テーマ</a></div><p>記事の作り方：メーカー公式ページなどで確かめた仕様を、同じ基準で並べています。価格・星の数・順位は書きません。</p></div></footer>
+<div class="narrow"><h1>キッチン</h1><p>朝の一杯、食卓で焼く</p><h2>比べて選ぶ</h2><ul class="list pic"><li><a href="/guide/electric-kettle-hitorigurashi/"><svg class="dim" viewBox="-16.3875 -16.3875 32.775 32.775" aria-hidden="true"><rect class="body o" x="-14.25" y="-9.5" width="28.5" height="19"/><rect class="body o" x="-7.95" y="-12.5" width="15.9" height="25"/><rect class="body o" x="-11.25" y="-8.25" width="22.5" height="16.5"/></svg><span><span class="h">一人暮らしの電気ケトルの選び方｜蒸気レス・大きめ・温度調節の3型を公式情報で比べた</span><span class="s">電気ケトルは、容量、蒸気の出方、温度を選べるかで分かれます。タイガー・象印・山善の3型番を、メーカー公式ページの仕様で比べました。</span></span></a></li><li><a href="/guide/tabletop-grill-mochi/"><svg class="dim" viewBox="-23.5175 -23.5175 47.035 47.035" aria-hidden="true"><rect class="body o" x="-20.45" y="-11.1" width="40.9" height="22.2"/><rect class="body o" x="-20.45" y="-10.7" width="40.9" height="21.4"/><rect class="body o" x="-17.25" y="-7" width="34.5" height="14"/></svg><span><span class="h">お餅を食卓で焼く卓上の焼き器の選び方｜ガス2つと電気1つを公式情報で比べた</span><span class="s">卓上の焼き器は、熱源がカセットガスか電気かで、置き方と注意が変わります。イワタニ2型番と山善1型番を、公式ページに載っている寸法・重さ・火力調節で比べました。</span></span></a></li></ul><h2>部屋から探す</h2><div class="rooms wrapg"><a class="rc" href="/rooms/coffee-mill-slim/"><img src="/rooms/coffee-mill-slim/thumb.jpg" alt="" width="360" height="480" loading="lazy"><span>週末の朝の一杯を、豆から挽く</span></a><a class="rc" href="/rooms/mochi-robata-grill/"><img src="/rooms/mochi-robata-grill/thumb.jpg" alt="" width="360" height="480" loading="lazy"><span>お正月のお餅を食卓で焼く、卓上の網焼き器3つ</span></a></div><p class="fn">画像はAI生成イメージで、写っている物は実際の商品ではありません。</p><h2>ツール</h2><ul class="list"><li><a href="/tools/okeru/"><span><span class="h">置けるか調べる</span><span class="s">置き場所の寸法から、置ける道具だけを探します。</span></span></a></li><li><a href="/tools/denki/"><span><span class="h">電気代かんたん計算</span><span class="s">消費電力から、電気代の上限を計算します。</span></span></a></li></ul></div>
+</main><footer><div class="wrap"><b>ラクする道具箱</b><br>Amazonのアソシエイトとして、ラクする道具箱は適格販売により収入を得ています。紹介リンクには広告（PR）を含みます。<div class="fl"><a href="/">トップ</a><a href="/guide/">選び方ガイド</a><a href="/tools/okeru/">置けるか調べる</a><a href="/tools/denki/">電気代計算</a><a href="/#themes">テーマ</a><a href="/about/">このサイトについて</a></div><p>記事の作り方：メーカー公式ページなどで確かめた仕様を、同じ基準で並べています。価格・星の数・順位は書きません。</p></div></footer>
 </body></html>
