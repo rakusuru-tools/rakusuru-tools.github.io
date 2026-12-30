@@ -243,6 +243,26 @@ sup{font-size:14px;line-height:0}
 .card img{width:100%;aspect-ratio:4/3;object-fit:cover}
 .hero h1 br{display:none}
 @media(max-width:767px){.hero{padding-top:16px}.themes{gap:12px}.card{padding:8px 8px 12px;gap:4px}}
+
+/* 2026-12-30 特徴の札・使う場面の動画・よく見る話題 */
+.show{display:grid;gap:16px;margin:16px 0}
+.show .pimg{margin:0;max-width:none}
+.show .pimg img{max-width:min(100%,320px);margin:0 auto}
+.feats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0;align-content:center}
+.feats>div{background:var(--key-50);border-radius:var(--r);padding:12px}
+.feats dt{border:0;margin:0;padding:0;font-size:20px;line-height:1.4;color:var(--key)}
+.feats dd{margin:4px 0 0;font-size:14px;line-height:1.5;color:var(--g800)}
+.scene{margin:16px 0}
+.scene video{display:block;width:100%;max-width:640px;height:auto;border-radius:var(--r);background:#000}
+.scene.tall video,.scene video[height="960"]{max-width:320px}
+.scene figcaption{margin-top:8px;color:var(--g900)}
+.scene figcaption .fn{display:block}
+.topic{border-top:1px solid var(--g420);padding:16px 0 4px}
+.topic h3{margin:0 0 8px}
+.shots img{aspect-ratio:1;object-fit:contain;width:100%}
+@media(min-width:768px){.show{grid-template-columns:300px 1fr;align-items:center;gap:24px}.show .feats:only-child{grid-column:1/-1}}
+.pimg a{display:flex;justify-content:center}
+@media(min-width:768px){.shots figure{flex-basis:200px}}
 </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://rakusuru-tools.github.io/"}, {"@type": "ListItem", "position": 2, "name": "玄関・机・収納", "item": "https://rakusuru-tools.github.io/c/shuno/"}]}</script><script src="/site.js" defer></script></head>
 <body><header class="site-h"><div class="wrap"><a class="logo" href="/">ラクする道具箱</a><nav class="gnav"><a href="/guide/">選び方</a><a href="/tools/okeru/">置けるか</a><a href="/tools/denki/">電気代</a></nav></div></header><main class="wrap">
 <nav class="crumb" aria-label="パンくず"><a href="/">ホーム</a> ＞ 玄関・机・収納</nav>

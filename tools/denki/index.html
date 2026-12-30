@@ -243,6 +243,26 @@ sup{font-size:14px;line-height:0}
 .card img{width:100%;aspect-ratio:4/3;object-fit:cover}
 .hero h1 br{display:none}
 @media(max-width:767px){.hero{padding-top:16px}.themes{gap:12px}.card{padding:8px 8px 12px;gap:4px}}
+
+/* 2026-12-30 特徴の札・使う場面の動画・よく見る話題 */
+.show{display:grid;gap:16px;margin:16px 0}
+.show .pimg{margin:0;max-width:none}
+.show .pimg img{max-width:min(100%,320px);margin:0 auto}
+.feats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0;align-content:center}
+.feats>div{background:var(--key-50);border-radius:var(--r);padding:12px}
+.feats dt{border:0;margin:0;padding:0;font-size:20px;line-height:1.4;color:var(--key)}
+.feats dd{margin:4px 0 0;font-size:14px;line-height:1.5;color:var(--g800)}
+.scene{margin:16px 0}
+.scene video{display:block;width:100%;max-width:640px;height:auto;border-radius:var(--r);background:#000}
+.scene.tall video,.scene video[height="960"]{max-width:320px}
+.scene figcaption{margin-top:8px;color:var(--g900)}
+.scene figcaption .fn{display:block}
+.topic{border-top:1px solid var(--g420);padding:16px 0 4px}
+.topic h3{margin:0 0 8px}
+.shots img{aspect-ratio:1;object-fit:contain;width:100%}
+@media(min-width:768px){.show{grid-template-columns:300px 1fr;align-items:center;gap:24px}.show .feats:only-child{grid-column:1/-1}}
+.pimg a{display:flex;justify-content:center}
+@media(min-width:768px){.shots figure{flex-basis:200px}}
 </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://rakusuru-tools.github.io/"}, {"@type": "ListItem", "position": 2, "name": "電気代計算", "item": "https://rakusuru-tools.github.io/tools/denki/"}]}</script><script src="/site.js" defer></script></head>
 <body><header class="site-h"><div class="wrap"><a class="logo" href="/">ラクする道具箱</a><nav class="gnav"><a href="/guide/">選び方</a><a href="/tools/okeru/">置けるか</a><a href="/tools/denki/">電気代</a></nav></div></header><main class="wrap">
 <nav class="crumb" aria-label="パンくず"><a href="/">ホーム</a> ＞ 電気代計算</nav>
@@ -251,7 +271,7 @@ sup{font-size:14px;line-height:0}
 <div class="meta"><span class="tag">ツール</span><span>暖房小物の電気代の上限の目安</span></div>
 <p class="lead">電気あんかなど、消費電力（W）が分かる道具の電気代を、使う時間と日数から計算します。入力した数字はこの端末の中だけで計算し、送信しません。</p>
 <div class="tool">
-<label for="dev">道具を選ぶ</label><select id="dev"><option value="YDW-H608D" data-w="60" data-g="electric-anka-types">山善 電気あんか 平形 YDW-H608D（60W）</option><option value="YDW-Y608D" data-w="60" data-g="electric-anka-types">山善 電気あんか 山形 YDW-Y608D（60W）</option><option value="YDW-S208D" data-w="20" data-g="electric-anka-types">山善 電気あんか ソフト YDW-S208D（20W）</option><option value="YMK-FK50E" data-w="50" data-g="electric-blanket-size">山善 電気掛敷毛布 YMK-FK50E（共用型番のページの記載）（50W）</option><option value="EUC-101" data-w="160" data-g="hot-carpet-size">山善 ホットカーペット 1畳 EUC-101（160W）</option><option value="NUMF-E207" data-w="500" data-g="hot-carpet-size">山善 ホットカーペット 2畳 NUMF-E207（500W）</option><option value="DC-2NK" data-w="490" data-g="hot-carpet-size">パナソニック 着せかえカーペット用ヒーター DC-2NK（490W）</option><option value="" data-w="0">自分で入れる（W）</option></select>
+<label for="dev">道具を選ぶ</label><select id="dev"><option value="YDW-H608D" data-w="60" data-g="electric-anka-types">山善 電気あんか 平形 YDW-H608D（60W）</option><option value="YDW-Y608D" data-w="60" data-g="electric-anka-types">山善 電気あんか 山形 YDW-Y608D（60W）</option><option value="YDW-S208D" data-w="20" data-g="electric-anka-types">山善 電気あんか ソフト YDW-S208D（20W）</option><option value="YMK-FK50E" data-w="50" data-g="electric-blanket-size">山善 電気掛敷毛布 YMK-FK50E（共用型番のページの記載）（50W）</option><option value="EUC-101" data-w="160" data-g="hot-carpet-size">山善 ホットカーペット 1畳 EUC-101（160W）</option><option value="NUMF-E207" data-w="500" data-g="hot-carpet-size">山善 ホットカーペット 2畳 NUMF-E207（500W）</option><option value="NUMF-E158" data-w="380" data-g="hot-carpet-size">山善 ホットカーペット 1.5畳 NUMF-E158（380W）</option><option value="DC-2NK" data-w="490" data-g="hot-carpet-size">パナソニック 着せかえカーペット用ヒーター DC-2NK（490W）</option><option value="" data-w="0">自分で入れる（W）</option></select>
 <label for="w">消費電力（W）</label><input id="w" type="number" min="0" max="2000" value="60">
 <label for="h">1日の使用時間：<span id="hv"></span></label><input id="h" type="range" min="1" max="24" value="8">
 <label for="d">使う日数：<span id="dv"></span></label><input id="d" type="range" min="1" max="120" value="30">
@@ -261,7 +281,7 @@ sup{font-size:14px;line-height:0}
 <p id="lk"><a class="btn" href="/guide/electric-anka-types/#products">この道具の説明を見る</a></p>
 </div>
 <div class="method">計算式：消費電力（W）÷1000 × 使用時間 × 日数 × 単価。電気あんかなどは温度調節で入り切りするため、実際の電気代はこの数字より小さくなるのがふつうです。ここに出る金額は「多くてもこのくらい」という上限の目安です。</div>
-<h2>この計算の数字の出どころ</h2><ul><li><a href="https://book.yamazen.co.jp/product/detail/I00003646" rel="noopener nofollow" target="_blank">山善 電気あんか 平形 YDW-H608D</a>（消費電力 60W）</li><li><a href="https://book.yamazen.co.jp/product/detail/I00004148" rel="noopener nofollow" target="_blank">山善 電気あんか 山形 YDW-Y608D</a>（消費電力 60W）</li><li><a href="https://book.yamazen.co.jp/product/detail/I00003645" rel="noopener nofollow" target="_blank">山善 電気あんか ソフト YDW-S208D</a>（消費電力 20W）</li><li><a href="https://book.yamazen.co.jp/product/detail/I00009304" rel="noopener nofollow" target="_blank">山善 電気掛敷毛布 YMK-FK50E（共用型番のページの記載）</a>（消費電力 50W）</li><li><a href="https://item.rakuten.co.jp/e-kurashi/qr841/" rel="noopener nofollow" target="_blank">山善 ホットカーペット 1畳 EUC-101</a>（消費電力 160W）</li><li><a href="https://book.yamazen.co.jp/product/detail/I00008505" rel="noopener nofollow" target="_blank">山善 ホットカーペット 2畳 NUMF-E207</a>（消費電力 500W）</li><li><a href="https://panasonic.jp/danbo/products/DC-2NK/spec.html" rel="noopener nofollow" target="_blank">パナソニック 着せかえカーペット用ヒーター DC-2NK</a>（消費電力 490W）</li></ul>
+<h2>この計算の数字の出どころ</h2><ul><li><a href="https://book.yamazen.co.jp/product/detail/I00003646" rel="noopener nofollow" target="_blank">山善 電気あんか 平形 YDW-H608D</a>（消費電力 60W）</li><li><a href="https://book.yamazen.co.jp/product/detail/I00004148" rel="noopener nofollow" target="_blank">山善 電気あんか 山形 YDW-Y608D</a>（消費電力 60W）</li><li><a href="https://book.yamazen.co.jp/product/detail/I00003645" rel="noopener nofollow" target="_blank">山善 電気あんか ソフト YDW-S208D</a>（消費電力 20W）</li><li><a href="https://book.yamazen.co.jp/product/detail/I00009304" rel="noopener nofollow" target="_blank">山善 電気掛敷毛布 YMK-FK50E（共用型番のページの記載）</a>（消費電力 50W）</li><li><a href="https://item.rakuten.co.jp/e-kurashi/qr841/" rel="noopener nofollow" target="_blank">山善 ホットカーペット 1畳 EUC-101</a>（消費電力 160W）</li><li><a href="https://book.yamazen.co.jp/product/detail/I00008505" rel="noopener nofollow" target="_blank">山善 ホットカーペット 2畳 NUMF-E207</a>（消費電力 500W）</li><li><a href="https://book.yamazen.co.jp/product/detail/I00003762" rel="noopener nofollow" target="_blank">山善 ホットカーペット 1.5畳 NUMF-E158</a>（消費電力 380W）</li><li><a href="https://panasonic.jp/danbo/products/DC-2NK/spec.html" rel="noopener nofollow" target="_blank">パナソニック 着せかえカーペット用ヒーター DC-2NK</a>（消費電力 490W）</li></ul>
 <h2>あわせて読みたい</h2><div class="related"><a href="/guide/electric-anka-types/">電気あんかの選び方｜平形・山形・ソフトの違い</a><a href="/guide/electric-blanket-size/">電気毛布のサイズの選び方</a></div><script>
 (function(){var $=function(i){return document.getElementById(i)};
 function f(){var o=$('dev').selectedOptions[0],dv=+o.dataset.w;$('lk').hidden=!o.dataset.g;if(o.dataset.g)$('lk').firstChild.href='/guide/'+o.dataset.g+'/#products';if(dv){$('w').value=dv;}$('w').disabled=dv!==0;
